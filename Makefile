@@ -169,4 +169,87 @@ test_w04_dp:
 	cd build/aes_w04/datapath && ./simv -no_save -l simulation.log
 	grep -Fq "PASS: Todos os testes da Semana 4" build/aes_w04/datapath/simulation.log
 
+# ==========================================
+# Semana 05 - SPI e PLL mock
+# ==========================================
+
+test_w05: test_w05_spi test_w05_pll
+
+test_w05_spi:
+	mkdir -p build/aes_w05/spi
+	cd build/aes_w05/spi && vlogan $(VLOGAN_FLAGS) \
+		-timescale=$(TIMESCALE) \
+		../../../rtl/minisoc_spi/minisoc_spi.sv \
+		../../../rtl/minisoc_spi/minisoc_spi_regs.sv \
+		../../../rtl/minisoc_pll/minisoc_pll_mock.sv \
+		../../../tb/tb_minisoc_spi_regs.sv \
+		-l syntax.log
+	cd build/aes_w05/spi && vcs $(VCS_FLAGS) \
+		-top tb_minisoc_spi_regs \
+		-o simv_regs -l compile_regs.log
+	cd build/aes_w05/spi && ./simv_regs -no_save \
+		-l simulation_regs.log
+	grep -Fq "PASS: Todos os testes SPI e PLL" \
+		build/aes_w05/spi/simulation_regs.log
+
+test_w05_pll:
+	mkdir -p build/aes_w05/pll
+	cd build/aes_w05/pll && vlogan $(VLOGAN_FLAGS) \
+		-timescale=$(TIMESCALE) \
+		../../../rtl/minisoc_pll/minisoc_pll_mock.sv \
+		../../../tb/tb_minisoc_pll_mock.sv \
+		-l syntax.log
+	cd build/aes_w05/pll && vcs $(VCS_FLAGS) \
+		-top tb_minisoc_pll_mock \
+		-o simv -l compile.log
+	cd build/aes_w05/pll && ./simv -no_save \
+		-l simulation.log
+	grep -Fq "PASS: Todos os testes do PLL mock" \
+		build/aes_w05/pll/simulation.log
+
+
+
+# ==========================================
+# Semana 06 - Memoria e AES Engine
+# ==========================================
+
+test_w06: test_w06_mem test_w06_engine
+
+test_w06_mem:
+	mkdir -p build/aes_w06/mem
+	cd build/aes_w06/mem && vlogan $(VLOGAN_FLAGS) \
+		-timescale=$(TIMESCALE) \
+		../../../rtl/minisoc_mem/minisoc_memory.sv \
+		../../../tb/tb_minisoc_memory.sv \
+		-l syntax.log
+	cd build/aes_w06/mem && vcs $(VCS_FLAGS) \
+		-top tb_minisoc_memory \
+		-o simv -l compile.log
+	cd build/aes_w06/mem && ./simv -no_save \
+		-l simulation.log
+	grep -Fq "PASS: Todos os testes da memoria" \
+		build/aes_w06/mem/simulation.log
+
+test_w06_engine:
+	python3 tb/gen_w06_vectors.py
+	mkdir -p build/aes_w06/engine
+	cd build/aes_w06/engine && vlogan $(VLOGAN_FLAGS) \
+		-timescale=$(TIMESCALE) \
+		../../../rtl/minisoc_aes/*.sv \
+		../../../rtl/minisoc_mem/minisoc_memory.sv \
+		../../../tb/tb_minisoc_aes_top.sv \
+		-l syntax.log
+	cd build/aes_w06/engine && vcs $(VCS_FLAGS) \
+		-top tb_minisoc_aes_top \
+		-o simv -l compile.log
+	cd build/aes_w06/engine && ./simv -no_save \
+		-l simulation.log
+	grep -Fq "PASS: Todos os testes do AES Engine W06" \
+		build/aes_w06/engine/simulation.log
+
+
+
+
 .PHONY: test_w04 test_w04_key_exp test_w04_dp
+.PHONY: test_w05 test_w05_spi test_w05_pll
+.PHONY: test_w06 test_w06_mem test_w06_engine
