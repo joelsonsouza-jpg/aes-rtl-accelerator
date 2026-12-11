@@ -248,6 +248,29 @@ test_w06_engine:
 		build/aes_w06/engine/simulation.log
 
 
+# ==========================================
+# Semana 07 - Integracao MiniSoC AES
+# ==========================================
+
+test_w07:
+	mkdir -p build/aes_w07
+	cd build/aes_w07 && vlogan $(VLOGAN_FLAGS) \
+		-timescale=$(TIMESCALE) \
+		../../rtl/minisoc_aes/*.sv \
+		../../rtl/minisoc_spi/*.sv \
+		../../rtl/minisoc_pll/*.sv \
+		../../rtl/minisoc_mem/*.sv \
+		../../rtl/minisoc_top.sv \
+		../../tb/minisoc_top_tb.sv \
+		-l syntax.log
+	cd build/aes_w07 && vcs $(VCS_FLAGS) \
+		-top minisoc_top_tb \
+		-o simv -l compile.log
+	cd build/aes_w07 && ./simv -no_save -l simulation.log
+	grep -Fq "PASS: Integracao MiniSoC AES W07" \
+		build/aes_w07/simulation.log
+
+.PHONY: test_w07
 
 
 .PHONY: test_w04 test_w04_key_exp test_w04_dp

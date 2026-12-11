@@ -1,0 +1,14 @@
+Command: /home/joelson.souza/aes_rtl_semana01/build/aes_w07/./simv -no_save -l simulation.log
+Chronologic VCS simulator copyright 1991-2025
+Contains Synopsys proprietary information.
+Compiler version X-2025.06-SP2_Full64; Runtime version X-2025.06-SP2_Full64;  Dec 11 14:15 2026
+PASS: PLL locked
+PASS: AES DONE
+Resultado: 69c4e0d86a7b0430d8cdb78070b4c55a
+PASS: Integracao MiniSoC AES W07
+$finish called from file "../../tb/minisoc_top_tb.sv", line 233.
+$finish at simulation time             23337600
+           V C S   S i m u l a t i o n   R e p o r t 
+Time: 23337600 ps
+CPU Time:      0.430 seconds;       Data structure size:   0.1Mb
+Fri Dec 11 14:15:17 2026
