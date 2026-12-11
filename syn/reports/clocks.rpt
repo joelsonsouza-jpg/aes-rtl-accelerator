@@ -1,0 +1,30 @@
+ 
+****************************************
+Report : clocks
+Design : minisoc_top
+Version: X-2025.06-SP2
+Date   : Fri Dec 11 15:16:16 2026
+****************************************
+
+Attributes:
+    d - dont_touch_network
+    f - fix_hold
+    p - propagated_clock
+    G - generated_clock
+    g - lib_generated_clock
+
+Clock          Period   Waveform            Attrs     Sources
+--------------------------------------------------------------------------------
+MEM_CLK          5.00   {0 2.5}                       {mem_clk}
+REF_CLK          0.50   {0 0.25}                      {clk}
+SPI_CLK         40.00   {0 20}                        {spi_sclk}
+SYS_CLK          4.00   {0 2}               G         {u_pll/sys_clk_o}
+--------------------------------------------------------------------------------
+
+Generated     Master         Generated      Master         Waveform
+Clock         Source         Source         Clock          Modification
+--------------------------------------------------------------------------------
+SYS_CLK       clk            {u_pll/sys_clk_o}
+                                            REF_CLK        divide_by(8)
+--------------------------------------------------------------------------------
+1

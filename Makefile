@@ -273,6 +273,17 @@ test_w07:
 .PHONY: test_w07
 
 
+# ==========================================
+# Semana 08 - Sintese Logica
+# ==========================================
+
+synth_w08:
+	mkdir -p syn/reports syn/outputs syn/work
+	bash -o pipefail -c 'dc_shell -f syn/synth.tcl 2>&1 | tee syn/reports/synthesis.log'
+
+.PHONY: synth_w08
+
+
 .PHONY: test_w04 test_w04_key_exp test_w04_dp
 .PHONY: test_w05 test_w05_spi test_w05_pll
 .PHONY: test_w06 test_w06_mem test_w06_engine

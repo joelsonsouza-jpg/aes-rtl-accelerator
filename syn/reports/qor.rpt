@@ -1,0 +1,124 @@
+Warning: There are infeasible paths detected in your design that were ignored during optimization. Please run 'report_timing -attributes' and/or 'create_qor_snapshot/query_qor_snapshot -infeasible_paths' to identify these paths.  (OPT-1721)
+ 
+****************************************
+Report : qor
+Design : minisoc_top
+Version: X-2025.06-SP2
+Date   : Fri Dec 11 15:16:16 2026
+****************************************
+
+
+  Timing Path Group 'MEM_CLK'
+  -----------------------------------
+  Levels of Logic:              20.00
+  Critical Path Length:          4.91
+  Critical Path Slack:          -4.53
+  Critical Path Clk Period:      5.00
+  Total Negative Slack:    -113316.20
+  No. of Violating Paths:    32832.00
+  Worst Hold Violation:          0.00
+  Total Hold Violation:          0.00
+  No. of Hold Violations:        0.00
+  -----------------------------------
+
+  Timing Path Group 'REF_CLK'
+  -----------------------------------
+  Levels of Logic:               3.00
+  Critical Path Length:          0.78
+  Critical Path Slack:          -0.37
+  Critical Path Clk Period:      0.50
+  Total Negative Slack:       -121.82
+  No. of Violating Paths:      436.00
+  Worst Hold Violation:          0.00
+  Total Hold Violation:          0.00
+  No. of Hold Violations:        0.00
+  -----------------------------------
+
+  Timing Path Group 'SPI_CLK'
+  -----------------------------------
+  Levels of Logic:               6.00
+  Critical Path Length:          0.47
+  Critical Path Slack:          -0.20
+  Critical Path Clk Period:     40.00
+  Total Negative Slack:         -0.20
+  No. of Violating Paths:        1.00
+  Worst Hold Violation:         -0.08
+  Total Hold Violation:         -4.29
+  No. of Hold Violations:       87.00
+  -----------------------------------
+
+  Timing Path Group 'SYS_CLK'
+  -----------------------------------
+  Levels of Logic:             112.00
+  Critical Path Length:         12.14
+  Critical Path Slack:          -8.27
+  Critical Path Clk Period:      4.00
+  Total Negative Slack:    -119359.30
+  No. of Violating Paths:    34425.00
+  Worst Hold Violation:          0.00
+  Total Hold Violation:          0.00
+  No. of Hold Violations:        0.00
+  -----------------------------------
+
+
+  Cell Count
+  -----------------------------------
+  Hierarchical Cell Count:         74
+  Hierarchical Port Count:       6423
+  Leaf Cell Count:             168936
+  Buf/Inv Cell Count:           20927
+  Buf Cell Count:               10614
+  Inv Cell Count:               10313
+  CT Buf/Inv Cell Count:            3
+  Combinational Cell Count:    132971
+  Sequential Cell Count:        35965
+  Macro Count:                      0
+  -----------------------------------
+
+
+  Area
+  -----------------------------------
+  Combinational Area:   308159.516110
+  Noncombinational Area:
+                        239269.975760
+  Buf/Inv Area:          36612.748221
+  Total Buffer Area:         21719.66
+  Total Inverter Area:       14893.09
+  Macro/Black Box Area:      0.000000
+  Net Area:             266280.549761
+  -----------------------------------
+  Cell Area:            547429.491870
+  Design Area:          813710.041630
+
+
+  Design Rules
+  -----------------------------------
+  Total Number of Nets:        171071
+  Nets With Violations:             0
+  Max Trans Violations:             0
+  Max Cap Violations:               0
+  -----------------------------------
+
+
+  Hostname: srv-microeletronica3
+
+  Compile CPU Statistics
+  -----------------------------------------
+  Resource Sharing:                   20.93
+  Logic Optimization:                698.96
+  Mapping Optimization:              570.44
+  -----------------------------------------
+  Overall Compile Time:             1318.28
+  Overall Compile Wall Clock Time:  1326.65
+
+  --------------------------------------------------------------------
+
+  Design  WNS: 8.27  TNS: 119535.45  Number of Violating Paths: 34894
+
+
+  Design (Hold)  WNS: 0.08  TNS: 4.29  Number of Violating Paths: 87
+
+  --------------------------------------------------------------------
+
+
+1

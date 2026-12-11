@@ -22,20 +22,22 @@ module minisoc_spi (
     logic toggle_prev;
     logic tx_is_nop;
 
+    // Reset combinado da transacao SPI
+    logic spi_reset_n;
+
+    assign spi_reset_n = rst_n & ~spi_cs_n;
+
     // Contador de bits da transacao SPI
     always_ff @(posedge spi_sclk or
-                posedge spi_cs_n or
-                negedge rst_n) begin
+                negedge spi_reset_n) begin
 
-        if (!rst_n)
-            bit_count <= 6'd0;
-        else if (spi_cs_n)
+        if (!spi_reset_n)
             bit_count <= 6'd0;
         else if (bit_count < 6'd40)
             bit_count <= bit_count + 6'd1;
     end
 
-    // Recepcao SPI: MOSI amostrado na borda de subida
+    // Recepcao SPI
     always_ff @(posedge spi_sclk or negedge rst_n) begin
 
         if (!rst_n) begin
@@ -47,7 +49,6 @@ module minisoc_spi (
 
             shift_spi <= {shift_spi[38:0], spi_mosi};
 
-            // Quadro completo apos 40 bits
             if (bit_count == 6'd39) begin
                 frame_hold_spi <= {shift_spi[38:0], spi_mosi};
                 frame_toggle_spi <= ~frame_toggle_spi;
@@ -79,14 +80,11 @@ module minisoc_spi (
         end
     end
 
-    // Identificacao do quadro NOP:
-    // RWb = 0, ADDR = 0x3F, RSV = 0
-    // Cabecalho = 8'h7E
+    // Identificacao do quadro NOP
     always_ff @(posedge spi_sclk or
-                posedge spi_cs_n or
-                negedge rst_n) begin
+                negedge spi_reset_n) begin
 
-        if (!rst_n || spi_cs_n)
+        if (!spi_reset_n)
             tx_is_nop <= 1'b0;
         else if (bit_count == 6'd7)
             tx_is_nop <=
@@ -94,13 +92,10 @@ module minisoc_spi (
     end
 
     // Transmissao SPI Mode 0
-    // MISO atualizado na borda de descida
-    // Os 32 bits de resposta sao enviados apos o cabecalho
     always_ff @(negedge spi_sclk or
-                posedge spi_cs_n or
-                negedge rst_n) begin
+                negedge spi_reset_n) begin
 
-        if (!rst_n || spi_cs_n) begin
+        if (!spi_reset_n) begin
             spi_miso <= 1'b0;
         end
         else if (tx_is_nop &&
@@ -116,3 +111,4 @@ module minisoc_spi (
     end
 
 endmodule
+

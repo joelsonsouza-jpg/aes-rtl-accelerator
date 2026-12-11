@@ -1,0 +1,173 @@
+ 
+****************************************
+Report : area
+Design : minisoc_top
+Version: X-2025.06-SP2
+Date   : Fri Dec 11 15:16:04 2026
+****************************************
+
+Library(s) Used:
+
+    saed32rvt_tt1p05v25c (File: /Tools/PDK/SAED32/EDK_Digital/references/chiptop/clock_gating/dc/models/saed32rvt_tt1p05v25c.db)
+
+Number of ports:                         6505
+Number of nets:                        177491
+Number of cells:                       169012
+Number of combinational cells:         132971
+Number of sequential cells:             35965
+Number of macros/black boxes:               0
+Number of buf/inv:                      20927
+Number of references:                      11
+
+Combinational area:             308159.516110
+Buf/Inv area:                    36612.748221
+Noncombinational area:          239269.975760
+Macro/Black Box area:                0.000000
+Net Interconnect area:          266280.549761
+
+Total cell area:                547429.491870
+Total area:                     813710.041630
+
+Hierarchical area distribution
+------------------------------
+
+                                  Global cell area              Local cell area
+                                  --------------------  -------------------------------- 
+Hierarchical cell                 Absolute     Percent  Combi-       Noncombi-    Black-
+                                  Total        Total    national     national     boxes   Design
+--------------------------------  -----------  -------  -----------  -----------  ------  -------------------------------------
+minisoc_top                       547429.4919    100.0      17.0276     221.1053  0.0000  minisoc_top
+u_aes                             111348.1116     20.3    6486.7715    6516.2523  0.0000  minisoc_aes_top
+u_aes/add_251                        210.4312      0.0     210.4312       0.0000  0.0000  minisoc_aes_top_DW01_inc_1_DW01_inc_4
+u_aes/add_295                         25.4144      0.0      25.4144       0.0000  0.0000  minisoc_aes_top_DW01_inc_0_DW01_inc_3
+u_aes/r113                            24.3978      0.0      24.3978       0.0000  0.0000  minisoc_aes_top_DW01_inc_2_DW01_inc_5
+u_aes/u_dp                         98084.8443     17.9    9833.8481   11891.9063  0.0000  minisoc_aes_dp
+u_aes/u_dp/u_dec_add                 554.2881      0.1     554.2881       0.0000  0.0000  minisoc_aes_add_round_key_1
+u_aes/u_dp/u_dec_mix                2931.2968      0.5    2931.2968       0.0000  0.0000  minisoc_aes_inv_mix_columns
+u_aes/u_dp/u_dec_shift                 0.0000      0.0       0.0000       0.0000  0.0000  minisoc_aes_inv_shift_rows
+u_aes/u_dp/u_dec_sub               11395.8172      2.1   11395.8172       0.0000  0.0000  minisoc_aes_inv_sub_bytes
+u_aes/u_dp/u_enc_add                 553.0173      0.1     553.0173       0.0000  0.0000  minisoc_aes_add_round_key_0
+u_aes/u_dp/u_enc_mix                1511.9026      0.3    1511.9026       0.0000  0.0000  minisoc_aes_mix_columns
+u_aes/u_dp/u_enc_shift                 0.0000      0.0       0.0000       0.0000  0.0000  minisoc_aes_shift_rows
+u_aes/u_dp/u_enc_sub               11617.4307      2.1       0.0000       0.0000  0.0000  minisoc_aes_sub_bytes
+u_aes/u_dp/u_enc_sub/gen_sbox[0].u_sbox
+                                     726.0894      0.1     726.0894       0.0000  0.0000  minisoc_aes_sbox_16
+u_aes/u_dp/u_enc_sub/gen_sbox[10].u_sbox
+                                     726.0894      0.1     726.0894       0.0000  0.0000  minisoc_aes_sbox_6
+u_aes/u_dp/u_enc_sub/gen_sbox[11].u_sbox
+                                     726.0894      0.1     726.0894       0.0000  0.0000  minisoc_aes_sbox_5
+u_aes/u_dp/u_enc_sub/gen_sbox[12].u_sbox
+                                     726.0894      0.1     726.0894       0.0000  0.0000  minisoc_aes_sbox_4
+u_aes/u_dp/u_enc_sub/gen_sbox[13].u_sbox
+                                     726.0894      0.1     726.0894       0.0000  0.0000  minisoc_aes_sbox_3
+u_aes/u_dp/u_enc_sub/gen_sbox[14].u_sbox
+                                     726.0894      0.1     726.0894       0.0000  0.0000  minisoc_aes_sbox_2
+u_aes/u_dp/u_enc_sub/gen_sbox[15].u_sbox
+                                     726.0894      0.1     726.0894       0.0000  0.0000  minisoc_aes_sbox_1
+u_aes/u_dp/u_enc_sub/gen_sbox[1].u_sbox
+                                     726.0894      0.1     726.0894       0.0000  0.0000  minisoc_aes_sbox_15
+u_aes/u_dp/u_enc_sub/gen_sbox[2].u_sbox
+                                     726.0894      0.1     726.0894       0.0000  0.0000  minisoc_aes_sbox_14
+u_aes/u_dp/u_enc_sub/gen_sbox[3].u_sbox
+                                     726.0894      0.1     726.0894       0.0000  0.0000  minisoc_aes_sbox_13
+u_aes/u_dp/u_enc_sub/gen_sbox[4].u_sbox
+                                     726.0894      0.1     726.0894       0.0000  0.0000  minisoc_aes_sbox_12
+u_aes/u_dp/u_enc_sub/gen_sbox[5].u_sbox
+                                     726.0894      0.1     726.0894       0.0000  0.0000  minisoc_aes_sbox_11
+u_aes/u_dp/u_enc_sub/gen_sbox[6].u_sbox
+                                     726.0894      0.1     726.0894       0.0000  0.0000  minisoc_aes_sbox_10
+u_aes/u_dp/u_enc_sub/gen_sbox[7].u_sbox
+                                     726.0894      0.1     726.0894       0.0000  0.0000  minisoc_aes_sbox_9
+u_aes/u_dp/u_enc_sub/gen_sbox[8].u_sbox
+                                     726.0894      0.1     726.0894       0.0000  0.0000  minisoc_aes_sbox_8
+u_aes/u_dp/u_enc_sub/gen_sbox[9].u_sbox
+                                     726.0894      0.1     726.0894       0.0000  0.0000  minisoc_aes_sbox_7
+u_aes/u_dp/u_key_exp               47795.3372      8.7    9279.5597       0.0000  0.0000  minisoc_aes_key_exp
+u_aes/u_dp/u_key_exp/gen_rounds[10].u_sbox0
+                                     941.3494      0.2     941.3494       0.0000  0.0000  minisoc_aes_sbox_20
+u_aes/u_dp/u_key_exp/gen_rounds[10].u_sbox1
+                                     982.2666      0.2     982.2666       0.0000  0.0000  minisoc_aes_sbox_19
+u_aes/u_dp/u_key_exp/gen_rounds[10].u_sbox2
+                                    1011.7473      0.2    1011.7473       0.0000  0.0000  minisoc_aes_sbox_18
+u_aes/u_dp/u_key_exp/gen_rounds[10].u_sbox3
+                                     984.8080      0.2     984.8080       0.0000  0.0000  minisoc_aes_sbox_17
+u_aes/u_dp/u_key_exp/gen_rounds[1].u_sbox0
+                                     928.3880      0.2     928.3880       0.0000  0.0000  minisoc_aes_sbox_0
+u_aes/u_dp/u_key_exp/gen_rounds[1].u_sbox1
+                                     932.2002      0.2     932.2002       0.0000  0.0000  minisoc_aes_sbox_55
+u_aes/u_dp/u_key_exp/gen_rounds[1].u_sbox2
+                                     921.5261      0.2     921.5261       0.0000  0.0000  minisoc_aes_sbox_54
+u_aes/u_dp/u_key_exp/gen_rounds[1].u_sbox3
+                                     978.9627      0.2     978.9627       0.0000  0.0000  minisoc_aes_sbox_53
+u_aes/u_dp/u_key_exp/gen_rounds[2].u_sbox0
+                                     958.8853      0.2     958.8853       0.0000  0.0000  minisoc_aes_sbox_52
+u_aes/u_dp/u_key_exp/gen_rounds[2].u_sbox1
+                                     970.5759      0.2     970.5759       0.0000  0.0000  minisoc_aes_sbox_51
+u_aes/u_dp/u_key_exp/gen_rounds[2].u_sbox2
+                                    1002.3439      0.2    1002.3439       0.0000  0.0000  minisoc_aes_sbox_50
+u_aes/u_dp/u_key_exp/gen_rounds[2].u_sbox3
+                                     982.5207      0.2     982.5207       0.0000  0.0000  minisoc_aes_sbox_49
+u_aes/u_dp/u_key_exp/gen_rounds[3].u_sbox0
+                                     927.8797      0.2     927.8797       0.0000  0.0000  minisoc_aes_sbox_48
+u_aes/u_dp/u_key_exp/gen_rounds[3].u_sbox1
+                                     933.9792      0.2     933.9792       0.0000  0.0000  minisoc_aes_sbox_47
+u_aes/u_dp/u_key_exp/gen_rounds[3].u_sbox2
+                                     954.3107      0.2     954.3107       0.0000  0.0000  minisoc_aes_sbox_46
+u_aes/u_dp/u_key_exp/gen_rounds[3].u_sbox3
+                                     977.9461      0.2     977.9461       0.0000  0.0000  minisoc_aes_sbox_45
+u_aes/u_dp/u_key_exp/gen_rounds[4].u_sbox0
+                                     931.6919      0.2     931.6919       0.0000  0.0000  minisoc_aes_sbox_44
+u_aes/u_dp/u_key_exp/gen_rounds[4].u_sbox1
+                                     960.1560      0.2     960.1560       0.0000  0.0000  minisoc_aes_sbox_43
+u_aes/u_dp/u_key_exp/gen_rounds[4].u_sbox2
+                                     957.6146      0.2     957.6146       0.0000  0.0000  minisoc_aes_sbox_42
+u_aes/u_dp/u_key_exp/gen_rounds[4].u_sbox3
+                                     949.9903      0.2     949.9903       0.0000  0.0000  minisoc_aes_sbox_41
+u_aes/u_dp/u_key_exp/gen_rounds[5].u_sbox0
+                                     945.4157      0.2     945.4157       0.0000  0.0000  minisoc_aes_sbox_40
+u_aes/u_dp/u_key_exp/gen_rounds[5].u_sbox1
+                                    1001.0732      0.2    1001.0732       0.0000  0.0000  minisoc_aes_sbox_39
+u_aes/u_dp/u_key_exp/gen_rounds[5].u_sbox2
+                                     932.4543      0.2     932.4543       0.0000  0.0000  minisoc_aes_sbox_38
+u_aes/u_dp/u_key_exp/gen_rounds[5].u_sbox3
+                                     992.4323      0.2     992.4323       0.0000  0.0000  minisoc_aes_sbox_37
+u_aes/u_dp/u_key_exp/gen_rounds[6].u_sbox0
+                                     966.7638      0.2     966.7638       0.0000  0.0000  minisoc_aes_sbox_36
+u_aes/u_dp/u_key_exp/gen_rounds[6].u_sbox1
+                                     976.9295      0.2     976.9295       0.0000  0.0000  minisoc_aes_sbox_35
+u_aes/u_dp/u_key_exp/gen_rounds[6].u_sbox2
+                                     973.1174      0.2     973.1174       0.0000  0.0000  minisoc_aes_sbox_34
+u_aes/u_dp/u_key_exp/gen_rounds[6].u_sbox3
+                                     965.4931      0.2     965.4931       0.0000  0.0000  minisoc_aes_sbox_33
+u_aes/u_dp/u_key_exp/gen_rounds[7].u_sbox0
+                                     910.5980      0.2     910.5980       0.0000  0.0000  minisoc_aes_sbox_32
+u_aes/u_dp/u_key_exp/gen_rounds[7].u_sbox1
+                                     954.0566      0.2     954.0566       0.0000  0.0000  minisoc_aes_sbox_31
+u_aes/u_dp/u_key_exp/gen_rounds[7].u_sbox2
+                                     952.5317      0.2     952.5317       0.0000  0.0000  minisoc_aes_sbox_30
+u_aes/u_dp/u_key_exp/gen_rounds[7].u_sbox3
+                                     972.8632      0.2     972.8632       0.0000  0.0000  minisoc_aes_sbox_29
+u_aes/u_dp/u_key_exp/gen_rounds[8].u_sbox0
+                                     952.7859      0.2     952.7859       0.0000  0.0000  minisoc_aes_sbox_28
+u_aes/u_dp/u_key_exp/gen_rounds[8].u_sbox1
+                                     979.7251      0.2     979.7251       0.0000  0.0000  minisoc_aes_sbox_27
+u_aes/u_dp/u_key_exp/gen_rounds[8].u_sbox2
+                                     967.5262      0.2     967.5262       0.0000  0.0000  minisoc_aes_sbox_26
+u_aes/u_dp/u_key_exp/gen_rounds[8].u_sbox3
+                                     955.3273      0.2     955.3273       0.0000  0.0000  minisoc_aes_sbox_25
+u_aes/u_dp/u_key_exp/gen_rounds[9].u_sbox0
+                                     970.0676      0.2     970.0676       0.0000  0.0000  minisoc_aes_sbox_24
+u_aes/u_dp/u_key_exp/gen_rounds[9].u_sbox1
+                                     992.1782      0.2     992.1782       0.0000  0.0000  minisoc_aes_sbox_23
+u_aes/u_dp/u_key_exp/gen_rounds[9].u_sbox2
+                                     961.4268      0.2     961.4268       0.0000  0.0000  minisoc_aes_sbox_22
+u_aes/u_dp/u_key_exp/gen_rounds[9].u_sbox3
+                                    1003.8688      0.2    1003.8688       0.0000  0.0000  minisoc_aes_sbox_21
+u_memory                          429122.6633     78.4  212388.6530  216734.0103  0.0000  minisoc_memory
+u_pll                                358.5972      0.1     194.9284     163.6687  0.0000  minisoc_pll_mock
+u_spi                               1505.0408      0.3     565.7245     939.3162  0.0000  minisoc_spi
+u_spi_regs                          4856.9461      0.9    2053.2294    2803.7167  0.0000  minisoc_spi_regs
+--------------------------------  -----------  -------  -----------  -----------  ------  -------------------------------------
+Total                                                   308159.5161  239269.9758  0.0000
+
+1

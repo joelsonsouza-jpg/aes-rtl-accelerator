@@ -1,0 +1,1932 @@
+Info: [VCS_SAVE_RESTORE_INFO] ASLR (Address Space Layout Randomization) is detected on the machine. To enable $save functionality, ASLR will be switched off and simv re-executed.
+Please use '-no_save' simv switch to avoid this.
+
+                           Design Compiler Graphical 
+                                 DC Ultra (TM)
+                                  DFTMAX (TM)
+                              Power Compiler (TM)
+                                 DesignWare (R)
+                                 DC Expert (TM)
+                               Design Vision (TM)
+                               HDL Compiler (TM)
+                               VHDL Compiler (TM)
+                                  DFT Compiler
+                               Design Compiler(R)
+
+               Version X-2025.06-SP2 for linux64 - Aug 27, 2025 
+
+                    Copyright (c) 1988 - 2025 Synopsys, Inc.
+   This software and the associated documentation are proprietary to Synopsys,
+ Inc. This software may only be used in accordance with the terms and conditions
+ of a written license agreement with Synopsys, Inc. All other use, reproduction,
+   or distribution of this software is strictly prohibited.  Licensed Products
+     communicate with Synopsys servers for the purpose of providing software
+    updates, detecting software piracy and verifying that customers are using
+    Licensed Products in conformity with the applicable License Key for such
+  Licensed Products. Synopsys will use information gathered in connection with
+    this process to deliver software updates and pursue software pirates and
+                                   infringers.
+
+ Inclusivity & Diversity - Visit SolvNetPlus to read the "Synopsys Statement on
+            Inclusivity and Diversity" (Refer to article 000036315 at
+                        https://solvnetplus.synopsys.com)
+Initializing...
+Initializing gui preferences from file  /home/joelson.souza/.synopsys_dc_gui/preferences.tcl
+Current time:       Fri Dec 11 14:53:35 2026
+Hostname:           srv-microeletronica3
+CPU Model:          INTEL(R) XEON(R) GOLD 6526Y
+CPU Details:        Cores = 1 : Sockets = 1 : Cache Size = 38400 KB : Freq = 2.80 GHz
+OS:                 Linux 4.18.0-553.132.1.el8_10.x86_64
+RAM:                251 GB (Free  46 GB)
+Swap:                15 GB (Free  15 GB)
+Work Filesystem:    /home mounted to /dev/sda1
+Tmp Filesystem:     / mounted to /dev/sdb2
+Work Disk:          3724 GB (Free 2687 GB)
+Tmp Disk:            99 GB (Free  77 GB)
+
+CPU Load: 3811%, Ram Free: 46 GB, Swap Free: 15 GB, Work Disk Free: 2687 GB, Tmp Disk Free: 77 GB
+# ==========================================
+# Semana 08 - Sintese Logica MiniSoC AES
+# Synopsys Design Compiler
+# Tecnologia SAED32
+# ==========================================
+set TOP minisoc_top
+minisoc_top
+# Biblioteca tecnologica
+set LIB "/Tools/PDK/SAED32/EDK_Digital/references/chiptop/clock_gating/dc/models/saed32rvt_tt1p05v25c.db"
+/Tools/PDK/SAED32/EDK_Digital/references/chiptop/clock_gating/dc/models/saed32rvt_tt1p05v25c.db
+if {![file exists $LIB]} {
+    error "Biblioteca tecnologica nao encontrada"
+}
+set_app_var target_library [list $LIB]
+/Tools/PDK/SAED32/EDK_Digital/references/chiptop/clock_gating/dc/models/saed32rvt_tt1p05v25c.db
+set_app_var link_library [list "*" $LIB]
+* /Tools/PDK/SAED32/EDK_Digital/references/chiptop/clock_gating/dc/models/saed32rvt_tt1p05v25c.db
+# Diretorios
+file mkdir syn/work
+file mkdir syn/reports
+file mkdir syn/outputs
+define_design_lib WORK -path syn/work
+1
+# ==========================================
+# Leitura dos arquivos RTL
+# ==========================================
+set RTL_FILES [concat \
+    [glob rtl/minisoc_aes/*.sv] \
+    [glob rtl/minisoc_spi/*.sv] \
+    [glob rtl/minisoc_pll/*.sv] \
+    [glob rtl/minisoc_mem/*.sv] \
+    [list rtl/minisoc_top.sv]]
+rtl/minisoc_aes/minisoc_aes_sbox.sv rtl/minisoc_aes/minisoc_aes_sub_bytes.sv rtl/minisoc_aes/minisoc_aes_shift_rows.sv rtl/minisoc_aes/minisoc_aes_add_round_key.sv rtl/minisoc_aes/minisoc_aes_mix_columns.sv rtl/minisoc_aes/minisoc_aes_inv_shift_rows.sv rtl/minisoc_aes/minisoc_aes_inv_sub_bytes.sv rtl/minisoc_aes/minisoc_aes_inv_mix_columns.sv rtl/minisoc_aes/minisoc_aes_key_exp.sv rtl/minisoc_aes/minisoc_aes_dp.sv rtl/minisoc_aes/minisoc_aes_top.sv rtl/minisoc_spi/minisoc_spi.sv rtl/minisoc_spi/minisoc_spi_regs.sv rtl/minisoc_pll/minisoc_pll_mock.sv rtl/minisoc_mem/minisoc_memory.sv rtl/minisoc_top.sv
+if {![analyze -format sverilog $RTL_FILES]} {
+    puts "ERRO: Falha na analise RTL"
+    exit 1
+}
+Running PRESTO HDLC
+Compiling source file ./rtl/minisoc_aes/minisoc_aes_sbox.sv
+Compiling source file ./rtl/minisoc_aes/minisoc_aes_sub_bytes.sv
+Compiling source file ./rtl/minisoc_aes/minisoc_aes_shift_rows.sv
+Compiling source file ./rtl/minisoc_aes/minisoc_aes_add_round_key.sv
+Compiling source file ./rtl/minisoc_aes/minisoc_aes_mix_columns.sv
+Compiling source file ./rtl/minisoc_aes/minisoc_aes_inv_shift_rows.sv
+Compiling source file ./rtl/minisoc_aes/minisoc_aes_inv_sub_bytes.sv
+Compiling source file ./rtl/minisoc_aes/minisoc_aes_inv_mix_columns.sv
+Compiling source file ./rtl/minisoc_aes/minisoc_aes_key_exp.sv
+Compiling source file ./rtl/minisoc_aes/minisoc_aes_dp.sv
+Compiling source file ./rtl/minisoc_aes/minisoc_aes_top.sv
+Compiling source file ./rtl/minisoc_spi/minisoc_spi.sv
+Compiling source file ./rtl/minisoc_spi/minisoc_spi_regs.sv
+Compiling source file ./rtl/minisoc_pll/minisoc_pll_mock.sv
+Compiling source file ./rtl/minisoc_mem/minisoc_memory.sv
+Compiling source file ./rtl/minisoc_top.sv
+Presto compilation completed successfully.
+Loading db file '/Tools/PDK/SAED32/EDK_Digital/references/chiptop/clock_gating/dc/models/saed32rvt_tt1p05v25c.db'
+if {![elaborate $TOP]} {
+    puts "ERRO: Falha na elaboracao"
+    exit 1
+}
+Loading db file '/Tools/synopsys/syn/X-2025.06-SP2/libraries/syn/gtech.db'
+Loading db file '/Tools/synopsys/syn/X-2025.06-SP2/libraries/syn/standard.sldb'
+  Loading link library 'saed32rvt_tt1p05v25c'
+  Loading link library 'gtech'
+Running PRESTO HDLC
+
+Inferred memory devices in process in routine 'minisoc_top' in file
+	 ./rtl/minisoc_top.sv'.
+==================================================================================
+|    Register Name    |   Type    | Width | Bus | MB |  Set  | Reset | ST | Line |
+==================================================================================
+|   status_sync_reg   | Flip-flop |  12   |  Y  | N  | None  | Async | N  |  77  |
+|   status_meta_reg   | Flip-flop |  12   |  Y  | N  | None  | Async | N  |  77  |
+|   reset_sync_reg    | Flip-flop |   3   |  Y  | N  | None  | Async | N  | 149  |
+|  start_toggle_reg   | Flip-flop |   1   |  N  | N  | None  | Async | N  | 170  |
+|   start_prev_reg    | Flip-flop |   1   |  N  | N  | None  | Async | N  | 181  |
+|   start_meta_reg    | Flip-flop |   1   |  N  | N  | None  | Async | N  | 181  |
+|   start_sync_reg    | Flip-flop |   1   |  N  | N  | None  | Async | N  | 181  |
+==================================================================================
+Presto compilation completed successfully. (minisoc_top)
+Module: minisoc_top, Ports: 82, Input: 49, Output: 33, Inout: 0
+Module: minisoc_top, Registers: 31, Async set/reset: 31, Sync set/reset: 0
+Information: Module minisoc_top report end. (ELAB-965)
+Elaborated 1 design.
+Current design is now 'minisoc_top'.
+Information: Building the design 'minisoc_spi'. (HDL-193)
+
+Inferred memory devices in process in routine 'minisoc_spi' in file
+	 ./rtl/minisoc_spi/minisoc_spi.sv'.
+===================================================================================
+|    Register Name     |   Type    | Width | Bus | MB |  Set  | Reset | ST | Line |
+===================================================================================
+|    bit_count_reg     | Flip-flop |   6   |  Y  | N  | None  | Async | N  |  31  |
+| frame_toggle_spi_reg | Flip-flop |   1   |  N  | N  | None  | Async | N  |  41  |
+|    shift_spi_reg     | Flip-flop |  39   |  Y  | N  | None  | Async | N  |  41  |
+|  frame_hold_spi_reg  | Flip-flop |  40   |  Y  | N  | None  | Async | N  |  41  |
+|    rx_valid_o_reg    | Flip-flop |   1   |  N  | N  | None  | Async | N  |  60  |
+|   toggle_meta_reg    | Flip-flop |   1   |  N  | N  | None  | Async | N  |  60  |
+|   toggle_sync_reg    | Flip-flop |   1   |  N  | N  | None  | Async | N  |  60  |
+|   toggle_prev_reg    | Flip-flop |   1   |  N  | N  | None  | Async | N  |  60  |
+|    rx_frame_o_reg    | Flip-flop |  40   |  Y  | N  | None  | Async | N  |  60  |
+|    tx_is_nop_reg     | Flip-flop |   1   |  N  | N  | None  | Async | N  |  84  |
+|     spi_miso_reg     | Flip-flop |   1   |  N  | N  | None  | Async | N  |  95  |
+===================================================================================
+Statistics for MUX_OPs
+======================================================
+| block name/line  | Inputs | Outputs | # sel inputs |
+======================================================
+| minisoc_spi/105  |   32   |    1    |      5       |
+======================================================
+Presto compilation completed successfully. (minisoc_spi)
+Module: minisoc_spi, Ports: 79, Input: 37, Output: 42, Inout: 0
+Module: minisoc_spi, Registers: 132, Async set/reset: 132, Sync set/reset: 0
+Information: Module minisoc_spi report end. (ELAB-965)
+Information: Building the design 'minisoc_spi_regs'. (HDL-193)
+
+Statistics for case statements in always block in file
+	'./rtl/minisoc_spi/minisoc_spi_regs.sv'
+============================================================
+|    Line    |  full/ parallel  |      block location      |
+============================================================
+|     44     |    auto/auto     | always block at line 41  |
+|    138     |     no/auto      | always block at line 106 |
+============================================================
+
+Inferred memory devices in process in routine 'minisoc_spi_regs' in file
+	 ./rtl/minisoc_spi/minisoc_spi_regs.sv'.
+==================================================================================
+|    Register Name    |   Type    | Width | Bus | MB |  Set  | Reset | ST | Line |
+==================================================================================
+|  read_valid_o_reg   | Flip-flop |   1   |  N  | N  | None  | Async | N  | 106  |
+|    cfg_key_o_reg    | Flip-flop |  128  |  Y  | N  | None  | Async | N  | 106  |
+|    cfg_iv_o_reg     | Flip-flop |  128  |  Y  | N  | None  | Async | N  | 106  |
+|  cfg_counter_o_reg  | Flip-flop |  64   |  Y  | N  | None  | Async | N  | 106  |
+|  num_blocks_o_reg   | Flip-flop |  32   |  Y  | N  | None  | Async | N  | 106  |
+|   aes_start_o_reg   | Flip-flop |   1   |  N  | N  | None  | Async | N  | 106  |
+|    decrypt_o_reg    | Flip-flop |   1   |  N  | N  | None  | Async | N  | 106  |
+|     mode_o_reg      | Flip-flop |   3   |  Y  | N  | None  | Async | N  | 106  |
+|  mem_sel_aes_o_reg  | Flip-flop |   1   |  N  | N  | None  | Async | N  | 106  |
+|  pll_enable_o_reg   | Flip-flop |   1   |  N  | N  | None  | Async | N  | 106  |
+|  pll_div_sel_o_reg  | Flip-flop |   2   |  Y  | N  | None  | Async | N  | 106  |
+|   read_data_o_reg   | Flip-flop |  32   |  Y  | N  | None  | Async | N  | 106  |
+==================================================================================
+Presto compilation completed successfully. (minisoc_spi_regs)
+Module: minisoc_spi_regs, Ports: 450, Input: 56, Output: 394, Inout: 0
+Module: minisoc_spi_regs, Registers: 394, Async set/reset: 394, Sync set/reset: 0
+Information: Module minisoc_spi_regs report end. (ELAB-965)
+Information: Building the design 'minisoc_pll_mock'. (HDL-193)
+Warning:  ./rtl/minisoc_pll/minisoc_pll_mock.sv:75: DEFAULT branch of CASE statement cannot be reached. (ELAB-311)
+
+Statistics for case statements in always block in file
+	'./rtl/minisoc_pll/minisoc_pll_mock.sv'
+===========================================================
+|    Line    |  full/ parallel  |      block location     |
+===========================================================
+|     70     |    auto/auto     | always block at line 69 |
+===========================================================
+
+Inferred memory devices in process in routine 'minisoc_pll_mock' in file
+	 ./rtl/minisoc_pll/minisoc_pll_mock.sv'.
+==================================================================================
+|    Register Name    |   Type    | Width | Bus | MB |  Set  | Reset | ST | Line |
+==================================================================================
+|    locked_r_reg     | Flip-flop |   1   |  N  | N  | None  | Async | N  |  22  |
+|     lfsr_r_reg      | Flip-flop |   8   |  Y  | N  | Async | Async | N  |  22  |
+|  lock_count_r_reg   | Flip-flop |   5   |  Y  | N  | None  | Async | N  |  22  |
+|  lock_target_r_reg  | Flip-flop |   5   |  Y  | N  | None  | Async | N  |  22  |
+|   div_count_r_reg   | Flip-flop |   3   |  Y  | N  | None  | Async | N  |  22  |
+|  enable_prev_r_reg  | Flip-flop |   1   |  N  | N  | None  | Async | N  |  22  |
+==================================================================================
+Presto compilation completed successfully. (minisoc_pll_mock)
+Module: minisoc_pll_mock, Ports: 7, Input: 5, Output: 2, Inout: 0
+Module: minisoc_pll_mock, Registers: 23, Async set/reset: 23, Sync set/reset: 0
+Information: Module minisoc_pll_mock report end. (ELAB-965)
+Information: Building the design 'minisoc_aes_top'. (HDL-193)
+
+Statistics for case statements in always block in file
+	'./rtl/minisoc_aes/minisoc_aes_top.sv'
+===========================================================
+|    Line    |  full/ parallel  |      block location     |
+===========================================================
+|    114     |    auto/auto     | always block at line 83 |
+|    186     |    auto/auto     | always block at line 83 |
+|    227     |    auto/auto     | always block at line 83 |
+===========================================================
+
+Inferred memory devices in process in routine 'minisoc_aes_top' in file
+	 ./rtl/minisoc_aes/minisoc_aes_top.sv'.
+==================================================================================
+|    Register Name    |   Type    | Width | Bus | MB |  Set  | Reset | ST | Line |
+==================================================================================
+|     state_r_reg     | Flip-flop |   4   |  Y  | N  | None  | Async | N  |  83  |
+|      key_r_reg      | Flip-flop |  128  |  Y  | N  | None  | Async | N  |  83  |
+|      iv_r_reg       | Flip-flop |  128  |  Y  | N  | None  | Async | N  |  83  |
+|    counter_r_reg    | Flip-flop |  64   |  Y  | N  | None  | Async | N  |  83  |
+|  num_blocks_r_reg   | Flip-flop |  32   |  Y  | N  | None  | Async | N  |  83  |
+|     mode_r_reg      | Flip-flop |   3   |  Y  | N  | None  | Async | N  |  83  |
+|    decrypt_r_reg    | Flip-flop |   1   |  N  | N  | None  | Async | N  |  83  |
+|   block_idx_r_reg   | Flip-flop |   8   |  Y  | N  | None  | Async | N  |  83  |
+|   word_idx_r_reg    | Flip-flop |   2   |  Y  | N  | None  | Async | N  |  83  |
+|  read_block_r_reg   | Flip-flop |  128  |  Y  | N  | None  | Async | N  |  83  |
+|  write_block_r_reg  | Flip-flop |  128  |  Y  | N  | None  | Async | N  |  83  |
+|     chain_r_reg     | Flip-flop |  128  |  Y  | N  | None  | Async | N  |  83  |
+|   mem_addr_r_reg    | Flip-flop |  10   |  Y  | N  | None  | Async | N  |  83  |
+|   mem_wdata_r_reg   | Flip-flop |  32   |  Y  | N  | None  | Async | N  |  83  |
+|   mem_wr_en_r_reg   | Flip-flop |   1   |  N  | N  | None  | Async | N  |  83  |
+|   dp_input_r_reg    | Flip-flop |  128  |  Y  | N  | None  | Async | N  |  83  |
+|  dp_decrypt_r_reg   | Flip-flop |   1   |  N  | N  | None  | Async | N  |  83  |
+|     busy_o_reg      | Flip-flop |   1   |  N  | N  | None  | Async | N  |  83  |
+|     done_o_reg      | Flip-flop |   1   |  N  | N  | None  | Async | N  |  83  |
+|     error_o_reg     | Flip-flop |   1   |  N  | N  | None  | Async | N  |  83  |
+|  blocks_done_o_reg  | Flip-flop |   9   |  Y  | N  | None  | Async | N  |  83  |
+==================================================================================
+Presto compilation completed successfully. (minisoc_aes_top)
+Module: minisoc_aes_top, Ports: 446, Input: 391, Output: 55, Inout: 0
+Module: minisoc_aes_top, Registers: 938, Async set/reset: 938, Sync set/reset: 0
+Information: Module minisoc_aes_top report end. (ELAB-965)
+Information: Building the design 'minisoc_memory'. (HDL-193)
+
+Inferred memory devices in process in routine 'minisoc_memory' in file
+	 ./rtl/minisoc_mem/minisoc_memory.sv'.
+==================================================================================
+|    Register Name    |   Type    | Width | Bus | MB |  Set  | Reset | ST | Line |
+==================================================================================
+|    read_data_reg    | Flip-flop |  32   |  Y  | N  | None  | None  | N  |  42  |
+|     memory_reg      | Flip-flop | 32768 |  Y  | N  | None  | None  | N  |  42  |
+==================================================================================
+Statistics for MUX_OPs
+=======================================================
+| block name/line   | Inputs | Outputs | # sel inputs |
+=======================================================
+| minisoc_memory/46 |  1024  |   32    |      10      |
+=======================================================
+Presto compilation completed successfully. (minisoc_memory)
+Module: minisoc_memory, Ports: 153, Input: 89, Output: 64, Inout: 0
+Module: minisoc_memory, Registers: 32800, Async set/reset: 0, Sync set/reset: 0
+Information: Module minisoc_memory report end. (ELAB-965)
+Module: minisoc_memory, Elapsed Time: 00:00:05, CPU Time: 00:00:05, Total Mem: 410.42 MB, Mem: 212.12 MB, Time: Fri Dec 11 14:53:41 2026
+Information: Building the design 'minisoc_aes_dp'. (HDL-193)
+Warning:  ./rtl/minisoc_aes/minisoc_aes_dp.sv:185: DEFAULT branch of CASE statement cannot be reached. (ELAB-311)
+
+Statistics for case statements in always block in file
+	'./rtl/minisoc_aes/minisoc_aes_dp.sv'
+============================================================
+|    Line    |  full/ parallel  |      block location      |
+============================================================
+|    131     |    auto/auto     | always block at line 119 |
+============================================================
+
+Inferred memory devices in process in routine 'minisoc_aes_dp' in file
+	 ./rtl/minisoc_aes/minisoc_aes_dp.sv'.
+==================================================================================
+|    Register Name    |   Type    | Width | Bus | MB |  Set  | Reset | ST | Line |
+==================================================================================
+|     data_o_reg      | Flip-flop |  128  |  Y  | N  | None  | Async | N  | 119  |
+|      fsm_r_reg      | Flip-flop |   2   |  Y  | N  | None  | Async | N  | 119  |
+|     state_r_reg     | Flip-flop |  128  |  Y  | N  | None  | Async | N  | 119  |
+|  round_keys_r_reg   | Flip-flop | 1408  |  Y  | N  | None  | Async | N  | 119  |
+|     round_r_reg     | Flip-flop |   4   |  Y  | N  | None  | Async | N  | 119  |
+|    decrypt_r_reg    | Flip-flop |   1   |  N  | N  | None  | Async | N  | 119  |
+==================================================================================
+Presto compilation completed successfully. (minisoc_aes_dp)
+Module: minisoc_aes_dp, Ports: 390, Input: 260, Output: 130, Inout: 0
+Module: minisoc_aes_dp, Registers: 1671, Async set/reset: 1671, Sync set/reset: 0
+Information: Module minisoc_aes_dp report end. (ELAB-965)
+Information: Building the design 'minisoc_aes_key_exp'. (HDL-193)
+Warning:  ./rtl/minisoc_aes/minisoc_aes_key_exp.sv:13: signed to unsigned part selection occurs. (VER-318)
+Presto compilation completed successfully. (minisoc_aes_key_exp)
+Module: minisoc_aes_key_exp, Ports: 1536, Input: 128, Output: 1408, Inout: 0
+Module: minisoc_aes_key_exp, Registers: 0, Async set/reset: 0, Sync set/reset: 0
+Information: Module minisoc_aes_key_exp report end. (ELAB-965)
+Information: Building the design 'minisoc_aes_sub_bytes'. (HDL-193)
+Presto compilation completed successfully. (minisoc_aes_sub_bytes)
+Module: minisoc_aes_sub_bytes, Ports: 256, Input: 128, Output: 128, Inout: 0
+Module: minisoc_aes_sub_bytes, Registers: 0, Async set/reset: 0, Sync set/reset: 0
+Information: Module minisoc_aes_sub_bytes report end. (ELAB-965)
+Information: Building the design 'minisoc_aes_shift_rows'. (HDL-193)
+Presto compilation completed successfully. (minisoc_aes_shift_rows)
+Module: minisoc_aes_shift_rows, Ports: 256, Input: 128, Output: 128, Inout: 0
+Module: minisoc_aes_shift_rows, Registers: 0, Async set/reset: 0, Sync set/reset: 0
+Information: Module minisoc_aes_shift_rows report end. (ELAB-965)
+Information: Building the design 'minisoc_aes_mix_columns'. (HDL-193)
+Presto compilation completed successfully. (minisoc_aes_mix_columns)
+Module: minisoc_aes_mix_columns, Ports: 256, Input: 128, Output: 128, Inout: 0
+Module: minisoc_aes_mix_columns, Registers: 0, Async set/reset: 0, Sync set/reset: 0
+Information: Module minisoc_aes_mix_columns report end. (ELAB-965)
+Information: Building the design 'minisoc_aes_add_round_key'. (HDL-193)
+Presto compilation completed successfully. (minisoc_aes_add_round_key)
+Module: minisoc_aes_add_round_key, Ports: 384, Input: 256, Output: 128, Inout: 0
+Module: minisoc_aes_add_round_key, Registers: 0, Async set/reset: 0, Sync set/reset: 0
+Information: Module minisoc_aes_add_round_key report end. (ELAB-965)
+Information: Building the design 'minisoc_aes_inv_shift_rows'. (HDL-193)
+Presto compilation completed successfully. (minisoc_aes_inv_shift_rows)
+Module: minisoc_aes_inv_shift_rows, Ports: 256, Input: 128, Output: 128, Inout: 0
+Module: minisoc_aes_inv_shift_rows, Registers: 0, Async set/reset: 0, Sync set/reset: 0
+Information: Module minisoc_aes_inv_shift_rows report end. (ELAB-965)
+Information: Building the design 'minisoc_aes_inv_sub_bytes'. (HDL-193)
+Warning:  ./rtl/minisoc_aes/minisoc_aes_inv_sub_bytes.sv:30: DEFAULT branch of CASE statement cannot be reached. (ELAB-311)
+
+Statistics for case statements in always block in file
+	'./rtl/minisoc_aes/minisoc_aes_inv_sub_bytes.sv'
+===========================================================
+|    Line    |  full/ parallel  |      block location     |
+===========================================================
+|     13     |    auto/auto     | always block at line 39 |
+===========================================================
+Presto compilation completed successfully. (minisoc_aes_inv_sub_bytes)
+Module: minisoc_aes_inv_sub_bytes, Ports: 256, Input: 128, Output: 128, Inout: 0
+Module: minisoc_aes_inv_sub_bytes, Registers: 0, Async set/reset: 0, Sync set/reset: 0
+Information: Module minisoc_aes_inv_sub_bytes report end. (ELAB-965)
+Information: Building the design 'minisoc_aes_inv_mix_columns'. (HDL-193)
+Presto compilation completed successfully. (minisoc_aes_inv_mix_columns)
+Module: minisoc_aes_inv_mix_columns, Ports: 256, Input: 128, Output: 128, Inout: 0
+Module: minisoc_aes_inv_mix_columns, Registers: 0, Async set/reset: 0, Sync set/reset: 0
+Information: Module minisoc_aes_inv_mix_columns report end. (ELAB-965)
+Information: Building the design 'minisoc_aes_sbox'. (HDL-193)
+Warning:  ./rtl/minisoc_aes/minisoc_aes_sbox.sv:27: DEFAULT branch of CASE statement cannot be reached. (ELAB-311)
+
+Statistics for case statements in always block in file
+	'./rtl/minisoc_aes/minisoc_aes_sbox.sv'
+==========================================================
+|    Line    |  full/ parallel  |     block location     |
+==========================================================
+|     10     |    auto/auto     | always block at line 9 |
+==========================================================
+Presto compilation completed successfully. (minisoc_aes_sbox)
+Module: minisoc_aes_sbox, Ports: 16, Input: 8, Output: 8, Inout: 0
+Module: minisoc_aes_sbox, Registers: 0, Async set/reset: 0, Sync set/reset: 0
+Information: Module minisoc_aes_sbox report end. (ELAB-965)
+current_design $TOP
+Current design is 'minisoc_top'.
+{minisoc_top}
+if {![link]} {
+    puts "ERRO: Referencias nao resolvidas"
+    exit 1
+}
+
+  Linking design 'minisoc_top'
+  Using the following designs and libraries:
+  --------------------------------------------------------------------------
+  * (16 designs)              /home/joelson.souza/aes_rtl_semana01/minisoc_top.db, etc
+  saed32rvt_tt1p05v25c (library) /Tools/PDK/SAED32/EDK_Digital/references/chiptop/clock_gating/dc/models/saed32rvt_tt1p05v25c.db
+
+Information: Summary of messages issued during linking: (LINK-1806)
+No messages were issued during linking.
+# ==========================================
+# Verificacao inicial
+# ==========================================
+redirect syn/reports/check_design_pre.rpt {
+    check_design
+}
+# ==========================================
+# Restricoes de timing
+# ==========================================
+source syn/constraints.sdc
+1
+redirect syn/reports/check_timing_pre.rpt {
+    check_timing
+}
+# ==========================================
+# Sintese logica
+# ==========================================
+compile -map_effort medium
+CPU Load: 56%, Ram Free: 45 GB, Swap Free: 15 GB, Work Disk Free: 2687 GB, Tmp Disk Free: 77 GB
+Information: Evaluating DesignWare library utilization. (UISN-27)
+
+============================================================================
+| DesignWare Building Block Library  |         Version         | Available |
+============================================================================
+| Basic DW Building Blocks           | X-2025.06-DWBB_202506.2 |     *     |
+| Licensed DW Building Blocks        |                         |           |
+============================================================================
+
+====================================================================================================
+| Flow Information                                                                                 |
+----------------------------------------------------------------------------------------------------
+| Flow         | Design Compiler                                                                   |
+====================================================================================================
+| Design Information                                      | Value                                  |
+====================================================================================================
+| Number of Scenarios                                     | 0                                      |
+| Leaf Cell Count                                         | 50021                                  |
+| Number of User Hierarchies                              | 71                                     |
+| Sequential Cell Count                                   | 35989                                  |
+| Macro Count                                             | 0                                      |
+| Pad Count                                               | 0                                      |
+| Number of Power Domains                                 | 0                                      |
+| Number of Path Groups                                   | 5                                      |
+| Number of VT Class                                      | 1                                      |
+| Number of Clocks                                        | 4                                      |
+| Number of Dont Touch Cells                              | 3763                                   |
+| Number of Dont Touch Nets                               | 0                                      |
+| Number of Size Only Cells                               | 0                                      |
+| Design with Target Library Subset (with clock_path)     | false  (false )                        |
+| Design with UPF Data                                    | false                                  |
+====================================================================================================
+
+Information: There are 400 potential problems in your design. Please run 'check_design' for more information. (LINT-99)
+
+
+
+  Beginning Pass 1 Mapping
+  ------------------------
+  Processing 'minisoc_memory'
+  Processing 'minisoc_aes_inv_mix_columns'
+  Processing 'minisoc_aes_add_round_key_0'
+  Processing 'minisoc_aes_inv_sub_bytes'
+  Processing 'minisoc_aes_inv_shift_rows'
+  Processing 'minisoc_aes_mix_columns'
+  Processing 'minisoc_aes_shift_rows'
+  Processing 'minisoc_aes_sbox_0'
+  Processing 'minisoc_aes_sub_bytes'
+  Processing 'minisoc_aes_key_exp'
+  Processing 'minisoc_aes_dp'
+Module: DW01_inc_width4, Ports: 8, Input: 4, Output: 4, Inout: 0
+Module: DW01_inc_width4, Registers: 0, Async set/reset: 0, Sync set/reset: 0
+Module: DW01_dec_width4, Ports: 8, Input: 4, Output: 4, Inout: 0
+Module: DW01_dec_width4, Registers: 0, Async set/reset: 0, Sync set/reset: 0
+  Processing 'minisoc_aes_top'
+Module: DW01_inc_width2, Ports: 4, Input: 2, Output: 2, Inout: 0
+Module: DW01_inc_width2, Registers: 0, Async set/reset: 0, Sync set/reset: 0
+Information: The register 'mode_r_reg[1]' is a constant and will be removed. (OPT-1206)
+  Processing 'minisoc_pll_mock'
+Module: DW01_inc_width3, Ports: 6, Input: 3, Output: 3, Inout: 0
+Module: DW01_inc_width3, Registers: 0, Async set/reset: 0, Sync set/reset: 0
+  Processing 'minisoc_spi_regs'
+  Processing 'minisoc_spi'
+  Processing 'minisoc_top'
+
+  Updating timing information
+Information: Updating design information... (UID-85)
+Information: There are 32800 clock pins driven by multiple clocks, and some of them are driven by up-to 2 clocks. (TIM-099)
+
+  Beginning Implementation Selection
+  ----------------------------------
+Module: DW01_inc_width8, Ports: 16, Input: 8, Output: 8, Inout: 0
+Module: DW01_inc_width8, Registers: 0, Async set/reset: 0, Sync set/reset: 0
+  Processing 'minisoc_aes_top_DW01_inc_0_DW01_inc_3'
+Module: DW01_cmp6_width32, Ports: 71, Input: 65, Output: 6, Inout: 0
+Module: DW01_cmp6_width32, Registers: 0, Async set/reset: 0, Sync set/reset: 0
+  Processing 'minisoc_aes_top_DW01_cmp6_0'
+Module: DW01_inc_width64, Ports: 128, Input: 64, Output: 64, Inout: 0
+Module: DW01_inc_width64, Registers: 0, Async set/reset: 0, Sync set/reset: 0
+  Processing 'minisoc_aes_top_DW01_inc_1_DW01_inc_4'
+Module: DW01_cmp2_width32, Ports: 68, Input: 66, Output: 2, Inout: 0
+Module: DW01_cmp2_width32, Registers: 0, Async set/reset: 0, Sync set/reset: 0
+  Processing 'minisoc_aes_top_DW01_cmp2_0'
+Module: DW01_inc_width9, Ports: 18, Input: 9, Output: 9, Inout: 0
+Module: DW01_inc_width9, Registers: 0, Async set/reset: 0, Sync set/reset: 0
+  Processing 'minisoc_aes_top_DW01_inc_2_DW01_inc_5'
+Module: DW01_inc_width5, Ports: 10, Input: 5, Output: 5, Inout: 0
+Module: DW01_inc_width5, Registers: 0, Async set/reset: 0, Sync set/reset: 0
+  Processing 'minisoc_pll_mock_DW01_inc_0_DW01_inc_6'
+Module: DW01_cmp6_width5, Ports: 17, Input: 11, Output: 6, Inout: 0
+Module: DW01_cmp6_width5, Registers: 0, Async set/reset: 0, Sync set/reset: 0
+  Processing 'minisoc_pll_mock_DW01_cmp6_0_DW01_cmp6_1'
+Module: DW01_dec_width5, Ports: 10, Input: 5, Output: 5, Inout: 0
+Module: DW01_dec_width5, Registers: 0, Async set/reset: 0, Sync set/reset: 0
+  Processing 'minisoc_pll_mock_DW01_dec_0_DW01_dec_1'
+Module: DW01_add_width5, Ports: 17, Input: 11, Output: 6, Inout: 0
+Module: DW01_add_width5, Registers: 0, Async set/reset: 0, Sync set/reset: 0
+  Processing 'minisoc_pll_mock_DW01_add_0'
+Module: DW01_sub_width5, Ports: 17, Input: 11, Output: 6, Inout: 0
+Module: DW01_sub_width5, Registers: 0, Async set/reset: 0, Sync set/reset: 0
+  Processing 'minisoc_spi_DW01_sub_0'
+Module: DW01_inc_width6, Ports: 12, Input: 6, Output: 6, Inout: 0
+Module: DW01_inc_width6, Registers: 0, Async set/reset: 0, Sync set/reset: 0
+  Processing 'minisoc_spi_DW01_inc_0_DW01_inc_7'
+Module: DW01_cmp2_width6, Ports: 16, Input: 14, Output: 2, Inout: 0
+Module: DW01_cmp2_width6, Registers: 0, Async set/reset: 0, Sync set/reset: 0
+  Processing 'minisoc_spi_DW01_cmp2_0_DW01_cmp2_1'
+
+  Beginning Mapping Optimizations  (Medium effort)
+  -------------------------------
+Information: compile falsified 32 infeasible paths. (OPT-1720)
+  Mapping Optimization (Phase 1)
+  Mapping Optimization (Phase 2)
+  Mapping Optimization (Phase 3)
+  Mapping Optimization (Phase 4)
+
+                                  TOTAL                                      
+   ELAPSED            WORST NEG   SETUP    DESIGN                            
+    TIME      AREA      SLACK     COST    RULE COST         ENDPOINT         
+  --------- --------- --------- --------- --------- -------------------------
+    0:11:19  598426.8 49776128.00 70344884224.0 84254252.3                          
+    0:11:19  598426.8 49776128.00 70344884224.0 84254252.3                          
+    0:11:20  609100.8 49776128.00 70344949760.0 84226558.9                          
+    0:11:20  619774.9 49776128.00 70344998912.0 84198782.4                          
+    0:11:21  630448.9 49776128.00 70345064448.0 84171089.0                          
+    0:11:24  651877.6     91.90 9873197.0   46715.8                          
+Information: The register 'u_aes/num_blocks_r_reg[10]' is a constant and will be removed. (OPT-1206)
+Information: The register 'u_aes/num_blocks_r_reg[9]' is a constant and will be removed. (OPT-1206)
+Information: The register 'u_aes/num_blocks_r_reg[12]' is a constant and will be removed. (OPT-1206)
+Information: The register 'u_aes/num_blocks_r_reg[11]' is a constant and will be removed. (OPT-1206)
+Information: The register 'u_aes/num_blocks_r_reg[14]' is a constant and will be removed. (OPT-1206)
+Information: The register 'u_aes/num_blocks_r_reg[15]' is a constant and will be removed. (OPT-1206)
+Information: The register 'u_aes/num_blocks_r_reg[16]' is a constant and will be removed. (OPT-1206)
+Information: The register 'u_aes/num_blocks_r_reg[17]' is a constant and will be removed. (OPT-1206)
+Information: The register 'u_aes/num_blocks_r_reg[18]' is a constant and will be removed. (OPT-1206)
+Information: The register 'u_aes/num_blocks_r_reg[13]' is a constant and will be removed. (OPT-1206)
+Information: The register 'u_aes/num_blocks_r_reg[19]' is a constant and will be removed. (OPT-1206)
+Information: The register 'u_aes/num_blocks_r_reg[21]' is a constant and will be removed. (OPT-1206)
+Information: The register 'u_aes/num_blocks_r_reg[20]' is a constant and will be removed. (OPT-1206)
+Information: The register 'u_aes/num_blocks_r_reg[22]' is a constant and will be removed. (OPT-1206)
+Information: The register 'u_aes/num_blocks_r_reg[23]' is a constant and will be removed. (OPT-1206)
+Information: The register 'u_aes/num_blocks_r_reg[24]' is a constant and will be removed. (OPT-1206)
+Information: The register 'u_aes/num_blocks_r_reg[25]' is a constant and will be removed. (OPT-1206)
+Information: The register 'u_aes/num_blocks_r_reg[26]' is a constant and will be removed. (OPT-1206)
+Information: The register 'u_aes/num_blocks_r_reg[27]' is a constant and will be removed. (OPT-1206)
+Information: The register 'u_aes/num_blocks_r_reg[28]' is a constant and will be removed. (OPT-1206)
+Information: The register 'u_aes/num_blocks_r_reg[29]' is a constant and will be removed. (OPT-1206)
+Information: The register 'u_aes/num_blocks_r_reg[30]' is a constant and will be removed. (OPT-1206)
+Information: The register 'u_aes/num_blocks_r_reg[31]' is a constant and will be removed. (OPT-1206)
+    0:12:39  694502.4     11.34 1107296.2    3960.0                          
+    0:12:40  694502.4     11.34 1107296.2    3960.0                          
+    0:12:40  694502.4     11.34 1107296.2    3960.0                          
+    0:12:41  694497.0     11.34 1107296.2    3950.6                          
+    0:12:41  694497.0     11.34 1107296.2    3950.6                          
+    0:12:43  694497.0     11.34 1107296.2    3950.6                          
+    0:13:12  546661.5     11.08  716890.3     245.0                          
+    0:13:21  546237.3     10.86  621595.8     245.0                          
+    0:13:27  546188.0     10.86  609917.0     245.0                          
+    0:13:29  546193.1     10.86  592057.0     245.0                          
+    0:13:32  546188.5     10.86  592056.5     245.0                          
+    0:13:34  546210.4     10.86  592049.7     245.0                          
+    0:13:36  546196.6     10.86  592049.8     245.0                          
+    0:13:38  546199.2     10.86  592049.7     245.0                          
+    0:13:40  546196.6     10.86  592049.8     245.0                          
+    0:13:43  546199.2     10.86  592049.7     245.0                          
+    0:13:44  546199.2     10.86  592049.7     245.0                          
+    0:13:45  546199.2     10.86  592049.7     245.0                          
+    0:13:45  546199.2     10.86  592049.7     245.0                          
+    0:13:46  546203.0     10.86  592051.6     210.5                          
+    0:13:47  546206.6     10.86  592050.5     188.5                          
+    0:13:48  546208.3     10.86  592049.5     168.9                          
+    0:13:48  546210.1     10.86  592048.4     149.2                          
+    0:13:49  546211.9     10.86  592047.4     129.6                          
+    0:13:50  546213.7     10.86  592046.3     110.0                          
+    0:13:50  546215.4     10.86  592045.2      90.3                          
+    0:13:51  546217.2     10.86  592044.2      70.7                          
+    0:13:52  546217.2     10.86  592044.2      70.7                          
+    0:13:52  546217.2     10.86  592044.2      70.7                          
+
+
+
+  Beginning Delay Optimization Phase
+  ----------------------------------
+
+                                  TOTAL                                      
+   ELAPSED            WORST NEG   SETUP    DESIGN                            
+    TIME      AREA      SLACK     COST    RULE COST         ENDPOINT         
+  --------- --------- --------- --------- --------- -------------------------
+    0:13:52  546217.2     10.86  592044.2      70.7                          
+    0:13:52  546217.2     10.86  592044.2      70.7                          
+    0:13:52  546217.2     10.86  592044.2      70.7                          
+    0:13:58  546228.2     10.86  488789.0      76.0 u_memory/read_data_reg[16]/D
+    0:13:58  546251.3     10.86  488783.8      76.0 u_memory/read_data_reg[24]/D
+    0:13:59  546322.4     10.86  488780.7      76.0 u_memory/read_data_reg[24]/D
+    0:14:01  546324.5     10.86  488778.3      76.0 u_memory/read_data_reg[23]/D
+    0:14:01  546324.5     10.86  488778.2      76.0 u_memory/read_data_reg[17]/D
+    0:14:01  546324.5     10.86  488778.1      76.0 u_memory/read_data_reg[14]/D
+    0:14:01  546324.5     10.86  488778.0      76.0 u_memory/read_data_reg[8]/D
+    0:14:02  546344.8     10.86  488770.9      79.3 u_spi/spi_miso_reg/D     
+    0:14:02  546348.4     10.86  488770.8      79.3 u_spi/spi_miso_reg/D     
+    0:14:02  546357.0     10.86  488770.8      79.3 u_spi/spi_miso_reg/D     
+    0:14:04  546511.8     10.36  488585.2      74.8 u_aes/u_dp/round_keys_r_reg[0]/D
+    0:14:07  546590.1     10.30  489975.4      74.3 u_memory/read_data_reg[24]/D
+    0:14:08  546590.8     10.30  490295.8      74.3 u_memory/read_data_reg[24]/D
+    0:14:08  546596.2     10.30  490294.4      74.3 u_memory/read_data_reg[24]/D
+    0:14:08  546598.7     10.30  490293.2      74.3 u_memory/read_data_reg[24]/D
+    0:14:10  546597.4     10.30  490289.4      74.3 u_memory/read_data_reg[24]/D
+    0:14:12  546603.5     10.30  490289.3      74.3 u_memory/read_data_reg[16]/D
+    0:14:14  546634.8     10.30  489275.6      72.1 u_memory/read_data_reg[16]/D
+    0:14:15  546637.3     10.30  489274.6      72.1 u_memory/read_data_reg[20]/D
+    0:14:15  546642.7     10.30  489274.2      72.1 u_memory/read_data_reg[15]/D
+    0:14:16  546642.7     10.30  489273.8      72.1 u_memory/read_data_reg[22]/D
+    0:14:16  546648.0     10.30  489271.2      71.1 u_aes/u_dp/round_keys_r_reg[43]/D
+    0:14:17  546741.5     10.15  489175.6      60.0 u_aes/u_dp/round_keys_r_reg[0]/D
+    0:14:19  546852.8     10.02  489079.7      51.8 u_aes/u_dp/round_keys_r_reg[0]/D
+    0:14:20  546916.6      9.97  489033.3      50.8 u_aes/u_dp/round_keys_r_reg[56]/D
+    0:14:20  546924.3      9.96  489030.1      50.8 u_aes/u_dp/round_keys_r_reg[56]/D
+    0:14:20  546941.3      9.93  489016.7      50.8 u_aes/u_dp/round_keys_r_reg[0]/D
+    0:14:21  546947.9      9.93  489015.8      50.8 u_aes/u_dp/round_keys_r_reg[97]/D
+    0:14:23  546955.3      9.93  489014.5      50.8 u_memory/read_data_reg[16]/D
+    0:14:24  546962.9      9.92  489012.3      50.8 u_aes/u_dp/round_keys_r_reg[0]/D
+    0:14:25  547027.4      9.88  488975.8      50.8 u_aes/u_dp/round_keys_r_reg[61]/D
+    0:14:25  547032.5      9.87  488965.8      50.8 u_aes/u_dp/round_keys_r_reg[56]/D
+    0:14:25  547036.6      9.86  488965.2      50.8 u_aes/u_dp/round_keys_r_reg[62]/D
+    0:14:25  547035.1      9.85  488963.1      50.8 u_aes/u_dp/round_keys_r_reg[61]/D
+    0:14:28  547041.7      9.84  495067.7      50.8 u_memory/read_data_reg[9]/D
+    0:14:30  547072.4      9.84  501892.5      50.8 u_memory/memory_reg[275][21]/D
+    0:14:30  547097.8      9.84  501723.3      50.8 u_memory/memory_reg[361][31]/D
+    0:14:31  547138.8      9.84  501558.8      50.8 u_aes/u_dp/round_keys_r_reg[61]/D
+    0:14:31  547165.7      9.83  501537.1      50.8 u_aes/u_dp/round_keys_r_reg[61]/D
+    0:14:31  547224.1      9.81  501525.5      50.8 u_aes/u_dp/round_keys_r_reg[61]/D
+    0:14:32  547285.1      9.80  501529.5      50.8 u_aes/u_dp/round_keys_r_reg[61]/D
+    0:14:32  547294.3      9.78  501521.8      50.8 u_aes/u_dp/round_keys_r_reg[61]/D
+    0:14:36  547308.8      9.78  501285.8      50.8 u_memory/read_data_reg[18]/D
+    0:14:36  547305.0      9.77  501284.8      50.8 u_aes/u_dp/round_keys_r_reg[61]/D
+    0:14:37  547324.5      9.75  501266.3      50.8 u_aes/u_dp/round_keys_r_reg[61]/D
+    0:14:37  547370.0      9.71  501243.2      51.0 u_aes/u_dp/round_keys_r_reg[61]/D
+    0:14:40  547390.9      9.68  492716.5      43.5 u_memory/read_data_reg[9]/D
+    0:14:42  547422.1      9.68  492701.7      41.3 u_memory/read_data_reg[23]/D
+    0:14:42  547425.9      9.68  492701.1      41.3 u_memory/read_data_reg[21]/D
+    0:14:43  547431.3      9.68  492700.8      41.3 u_memory/read_data_reg[21]/D
+    0:14:44  547432.8      9.68  492700.4      41.3 u_memory/read_data_reg[21]/D
+    0:14:45  547424.2      9.68  492700.3      41.3 u_memory/read_data_reg[21]/D
+    0:14:45  547423.9      9.68  492700.1      41.3 u_memory/read_data_reg[31]/D
+    0:14:46  547427.0      9.68  492699.9      41.3 u_memory/read_data_reg[31]/D
+    0:14:47  547420.1      9.68  492699.4      41.2 u_memory/read_data_reg[21]/D
+    0:14:47  547420.1      9.68  492699.3      41.2 u_memory/read_data_reg[21]/D
+    0:14:48  547413.2      9.68  492699.2      41.2 u_memory/read_data_reg[21]/D
+    0:14:48  547414.8      9.68  492699.2      41.2 u_memory/read_data_reg[21]/D
+    0:14:49  547418.8      9.68  492697.4      41.2 u_aes/u_dp/round_keys_r_reg[61]/D
+    0:14:49  547441.9      9.66  492673.5      41.2 u_aes/u_dp/round_keys_r_reg[61]/D
+    0:14:49  547443.0      9.65  492668.7      41.2 u_aes/u_dp/round_keys_r_reg[61]/D
+    0:14:50  547481.1      9.63  492655.1      41.2 u_aes/u_dp/round_keys_r_reg[61]/D
+    0:14:50  547496.8      9.62  492647.4      41.2 u_aes/u_dp/round_keys_r_reg[61]/D
+    0:14:51  547505.7      9.62  492634.2      41.2 u_memory/read_data_reg[9]/D
+    0:14:52  547510.8      9.62  490484.7      41.2 u_memory/read_data_reg[17]/D
+    0:14:54  547541.6      9.62  513300.6      41.2 u_memory/read_data_reg[31]/D
+    0:14:55  547539.8      9.62  513300.6      41.2 u_memory/read_data_reg[31]/D
+    0:14:55  547539.5      9.62  513300.4      41.2 u_memory/read_data_reg[16]/D
+    0:14:55  547538.5      9.62  513300.4      41.2 u_memory/read_data_reg[31]/D
+    0:14:56  547550.0      9.62  513299.9      41.2 u_memory/read_data_reg[16]/D
+    0:14:57  547553.3      9.61  513802.1      40.6 u_aes/u_dp/round_keys_r_reg[61]/D
+    0:14:57  547560.6      9.61  513799.3      40.6 u_aes/u_dp/round_keys_r_reg[19]/D
+    0:14:58  547563.2      9.60  513795.1      40.6 u_aes/u_dp/round_keys_r_reg[0]/D
+    0:14:58  547585.3      9.59  513790.7      40.6 u_aes/u_dp/round_keys_r_reg[0]/D
+    0:14:59  547616.5      9.57  513774.3      37.8 u_aes/u_dp/round_keys_r_reg[0]/D
+    0:14:59  547630.3      9.56  513769.4      37.8 u_aes/u_dp/round_keys_r_reg[14]/D
+    0:14:59  547646.3      9.55  513758.2      37.8 u_aes/u_dp/round_keys_r_reg[0]/D
+    0:15:00  547666.1      9.53  513727.9      37.3 u_aes/u_dp/round_keys_r_reg[0]/D
+    0:15:00  547692.5      9.51  513714.7      37.5 u_aes/u_dp/round_keys_r_reg[14]/D
+    0:15:01  547724.3      9.49  513705.6      36.3 u_aes/u_dp/round_keys_r_reg[14]/D
+    0:15:01  547791.1      9.47  513694.3      36.3 u_aes/u_dp/round_keys_r_reg[61]/D
+    0:15:02  547810.2      9.46  513683.6      36.3 u_aes/u_dp/round_keys_r_reg[14]/D
+    0:15:02  547824.9      9.45  513677.2      36.3 u_aes/u_dp/round_keys_r_reg[14]/D
+    0:15:02  547830.0      9.44  513672.0      36.3 u_aes/u_dp/round_keys_r_reg[14]/D
+    0:15:03  547878.8      9.43  513666.5      35.6 u_memory/read_data_reg[21]/D
+    0:15:05  547876.3      9.43  514372.2      35.6 u_memory/read_data_reg[17]/D
+    0:15:06  547878.1      9.43  514372.0      35.6 u_memory/read_data_reg[31]/D
+    0:15:07  547881.6      9.43  514350.2      35.6 u_memory/memory_reg[242][19]/D
+    0:15:07  547920.5      9.43  514117.4      35.6 u_memory/memory_reg[46][13]/D
+    0:15:08  547974.4      9.43  513887.4      35.6 u_aes/u_dp/round_keys_r_reg[61]/D
+    0:15:08  548007.2      9.43  513876.8      35.6 u_aes/u_dp/round_keys_r_reg[14]/D
+    0:15:09  548019.4      9.42  513871.4      35.6 u_aes/u_dp/round_keys_r_reg[81]/D
+    0:15:09  548068.7      9.41  513863.7      35.6 u_aes/u_dp/round_keys_r_reg[14]/D
+    0:15:09  548076.5      9.41  513860.8      35.6 u_aes/u_dp/round_keys_r_reg[14]/D
+    0:15:09  548107.3      9.40  513857.6      31.5 u_aes/u_dp/round_keys_r_reg[61]/D
+    0:15:10  548136.3      9.39  513847.6      31.5 u_aes/u_dp/round_keys_r_reg[14]/D
+    0:15:14  548145.4      9.39  513839.2      31.5 u_aes/u_dp/round_keys_r_reg[61]/D
+    0:15:14  548162.2      9.38  513829.9      31.5 u_aes/u_dp/round_keys_r_reg[61]/D
+    0:15:15  548186.1      9.37  513818.9      31.5 u_aes/u_dp/round_keys_r_reg[14]/D
+    0:15:16  548201.3      9.36  505133.1      31.5 u_memory/read_data_reg[9]/D
+    0:15:16  548201.8      9.36  505132.8      31.5 u_memory/read_data_reg[31]/D
+    0:15:16  548226.7      9.36  505127.4      31.5 u_aes/u_dp/round_keys_r_reg[61]/D
+    0:15:17  548231.3      9.36  505127.2      31.5 u_aes/u_dp/round_keys_r_reg[16]/D
+    0:15:17  548260.3      9.34  505118.3      26.1 u_aes/u_dp/round_keys_r_reg[14]/D
+    0:15:18  548290.3      9.33  505107.8      26.1 u_aes/u_dp/round_keys_r_reg[14]/D
+    0:15:18  548302.2      9.32  505104.7      26.1 u_aes/u_dp/round_keys_r_reg[97]/D
+    0:15:18  548313.7      9.32  505101.9      26.1 u_aes/u_dp/round_keys_r_reg[14]/D
+    0:15:19  548345.9      9.31  505094.9      26.1 u_aes/u_dp/round_keys_r_reg[16]/D
+    0:15:19  548371.9      9.31  505092.3      26.1 u_aes/u_dp/round_keys_r_reg[14]/D
+    0:15:19  548377.2      9.30  505087.2      26.0 u_aes/u_dp/round_keys_r_reg[97]/D
+    0:15:19  548406.9      9.29  505081.3      26.0 u_aes/u_dp/round_keys_r_reg[41]/D
+    0:15:20  548441.7      9.28  505078.5      26.0 u_aes/u_dp/round_keys_r_reg[19]/D
+    0:15:20  548450.4      9.28  505078.4      26.0 u_aes/u_dp/round_keys_r_reg[81]/D
+    0:15:20  548483.9      9.27  505074.3      26.0 u_aes/u_dp/round_keys_r_reg[97]/D
+    0:15:20  548495.4      9.26  505072.0      26.0 u_aes/u_dp/round_keys_r_reg[57]/D
+    0:15:21  548492.6      9.26  505070.5      26.0 u_memory/read_data_reg[9]/D
+    0:15:22  548490.8      9.26  505070.4      26.0 u_memory/read_data_reg[9]/D
+    0:15:23  548490.3      9.26  505074.3      26.0 u_memory/read_data_reg[22]/D
+    0:15:24  548490.8      9.26  505033.6      26.0 u_memory/read_data_reg[31]/D
+    0:15:24  548494.9      9.26  505033.5      26.0 u_memory/read_data_reg[31]/D
+    0:15:25  548495.6      9.26  505032.9      26.0 u_memory/read_data_reg[31]/D
+    0:15:26  548493.8      9.26  505032.7      26.0 u_memory/read_data_reg[9]/D
+    0:15:26  548493.6      9.26  505032.4      26.0 u_memory/read_data_reg[9]/D
+    0:15:29  548499.7      9.26  504978.1      26.0 u_aes/u_dp/round_keys_r_reg[16]/D
+    0:15:29  548510.9      9.26  504975.6      26.0 u_aes/u_dp/round_keys_r_reg[0]/D
+    0:15:29  548542.1      9.25  504971.0      26.0 u_aes/u_dp/round_keys_r_reg[16]/D
+    0:15:30  548553.3      9.25  504970.3      26.0 u_aes/u_dp/round_keys_r_reg[11]/D
+    0:15:30  548561.4      9.25  504968.2      27.1 u_aes/u_dp/round_keys_r_reg[11]/D
+    0:15:30  548587.4      9.25  504966.3      27.1 u_aes/u_dp/round_keys_r_reg[0]/D
+    0:15:31  548591.9      9.24  504963.6      27.1 u_aes/u_dp/round_keys_r_reg[16]/D
+    0:15:31  548593.2      9.24  504963.4      27.1 u_memory/read_data_reg[17]/D
+    0:15:31  548597.0      9.24  504962.9      27.1 u_memory/read_data_reg[31]/D
+    0:15:32  548596.5      9.24  504962.6      27.1 u_memory/read_data_reg[9]/D
+    0:15:32  548599.3      9.24  504962.5      27.1 u_memory/read_data_reg[2]/D
+    0:15:34  548605.2      9.24  504962.4      27.1 u_aes/u_dp/round_keys_r_reg[0]/D
+    0:15:34  548606.9      9.24  504960.8      27.1 u_aes/u_dp/round_keys_r_reg[0]/D
+    0:15:34  548617.9      9.24  504957.7      27.1 u_aes/u_dp/round_keys_r_reg[0]/D
+    0:15:34  548637.4      9.23  504954.8      27.1 u_aes/u_dp/round_keys_r_reg[14]/D
+    0:15:35  548667.9      9.23  504953.8      27.1 u_aes/u_dp/round_keys_r_reg[14]/D
+    0:15:35  548687.8      9.23  504952.4      27.1 u_aes/u_dp/round_keys_r_reg[14]/D
+    0:15:35  548692.8      9.23  504951.9      27.0 u_aes/u_dp/round_keys_r_reg[0]/D
+    0:15:35  548712.2      9.22  504949.6      27.0 u_aes/u_dp/round_keys_r_reg[0]/D
+    0:15:41  548712.2      9.22  504949.6      27.0 u_aes/u_dp/round_keys_r_reg[14]/D
+    0:15:41  548738.1      9.22  504946.3      27.0 u_aes/u_dp/round_keys_r_reg[61]/D
+    0:15:41  548767.3      9.21  504942.8      27.0 u_aes/u_dp/round_keys_r_reg[1]/D
+    0:15:42  548779.8      9.21  504940.3      27.0 u_aes/u_dp/round_keys_r_reg[61]/D
+    0:15:42  548809.7      9.20  504937.8      27.0 u_aes/u_dp/round_keys_r_reg[19]/D
+    0:15:43  548820.4      9.20  504937.9      27.0 u_aes/u_dp/round_keys_r_reg[61]/D
+    0:15:55  548821.2      9.20  504937.9      27.0 u_spi/spi_miso_reg/D     
+    0:15:56  548870.2      9.17  504922.2      27.0 u_aes/u_dp/round_keys_r_reg[14]/D
+    0:15:57  548915.0      9.15  504909.1      27.3 u_aes/u_dp/round_keys_r_reg[19]/D
+    0:15:57  548953.8      9.13  504896.0      27.3 u_aes/u_dp/round_keys_r_reg[14]/D
+    0:15:58  548997.3      9.11  504881.2      27.3 u_aes/u_dp/round_keys_r_reg[12]/D
+    0:15:59  549041.3      9.09  504877.3      27.3 u_aes/u_dp/round_keys_r_reg[58]/D
+    0:15:59  549083.5      9.06  504865.1      27.3 u_aes/u_dp/round_keys_r_reg[16]/D
+    0:16:00  549110.7      9.05  504853.6      27.3 u_aes/u_dp/round_keys_r_reg[58]/D
+    0:16:00  549133.8      9.03  504846.7      27.3 u_aes/u_dp/round_keys_r_reg[12]/D
+    0:16:01  549168.9      9.02  504838.0      27.3 u_aes/u_dp/round_keys_r_reg[12]/D
+    0:16:02  549177.0      9.01  504835.9      27.3 u_aes/u_dp/round_keys_r_reg[12]/D
+    0:16:08  549174.4      9.01  504833.9      27.3 u_aes/u_dp/round_keys_r_reg[58]/D
+    0:16:09  549207.5      9.00  504826.2      27.3 u_aes/u_dp/round_keys_r_reg[12]/D
+    0:16:10  549239.0      8.99  504820.2      30.9 u_aes/u_dp/round_keys_r_reg[58]/D
+    0:16:11  549246.6      8.98  504819.4      30.9 u_aes/u_dp/round_keys_r_reg[0]/D
+    0:16:11  549289.3      8.97  504808.8      30.9 u_aes/u_dp/round_keys_r_reg[19]/D
+    0:16:17  549294.4      8.96  504807.2      30.9 u_spi/spi_miso_reg/D     
+    0:16:18  549319.8      8.95  504801.5      30.9 u_aes/u_dp/round_keys_r_reg[19]/D
+    0:16:19  549344.5      8.93  504787.9      30.9 u_aes/u_dp/round_keys_r_reg[14]/D
+    0:16:19  549360.5      8.93  504783.2      30.9 u_aes/u_dp/round_keys_r_reg[14]/D
+    0:16:20  549398.1      8.91  504771.4      30.5 u_aes/u_dp/round_keys_r_reg[0]/D
+    0:16:21  549417.4      8.90  504767.2      30.5 u_aes/u_dp/round_keys_r_reg[19]/D
+    0:16:27  549418.9      8.90  504767.1      30.5 u_aes/u_dp/round_keys_r_reg[19]/D
+    0:16:28  549449.9      8.90  504760.3      30.5 u_aes/u_dp/round_keys_r_reg[12]/D
+    0:16:29  549459.8      8.89  504756.3      30.5 u_aes/u_dp/round_keys_r_reg[19]/D
+    0:16:35  549463.4      8.89  504754.3      30.5 u_aes/u_dp/round_keys_r_reg[12]/D
+    0:16:35  549479.4      8.88  504747.4      30.5 u_aes/u_dp/round_keys_r_reg[19]/D
+    0:16:36  549498.2      8.86  504742.2      30.5 u_aes/u_dp/round_keys_r_reg[81]/D
+    0:16:36  549527.5      8.85  504734.9      30.5 u_aes/u_dp/round_keys_r_reg[58]/D
+    0:16:37  549544.0      8.84  504731.0      30.5 u_aes/u_dp/round_keys_r_reg[19]/D
+    0:16:37  549550.8      8.84  504729.2      30.5 u_aes/u_dp/round_keys_r_reg[12]/D
+    0:16:38  549571.9      8.83  504723.3      30.5 u_aes/u_dp/round_keys_r_reg[12]/D
+    0:16:39  549587.2      8.82  504718.8      30.5 u_aes/u_dp/round_keys_r_reg[0]/D
+    0:16:45  549587.2      8.82  504718.8      30.5                          
+    0:16:50  548950.5      8.82  504719.6      30.5                          
+
+
+  Beginning Design Rule Fixing  (max_capacitance)
+  ----------------------------
+
+                                  TOTAL                                      
+   ELAPSED            WORST NEG   SETUP    DESIGN                            
+    TIME      AREA      SLACK     COST    RULE COST         ENDPOINT         
+  --------- --------- --------- --------- --------- -------------------------
+    0:16:50  548950.5      8.82  504719.6      30.5                          
+    0:16:52  548973.4      8.82  504718.6       0.0 u_spi/spi_miso_reg/D     
+    0:16:52  548986.4      8.82  504717.2       0.0 u_aes/u_dp/round_keys_r_reg[0]/D
+    0:16:53  549018.1      8.81  504708.5       0.0 u_aes/u_dp/round_keys_r_reg[12]/D
+    0:16:53  549012.6      8.81  504708.3       0.0 u_aes/u_dp/round_keys_r_reg[16]/D
+    0:16:53  549014.1      8.81  504708.2       0.0 u_aes/u_dp/round_keys_r_reg[16]/D
+    0:16:54  549042.3      8.81  504706.8       0.0 u_aes/u_dp/round_keys_r_reg[61]/D
+    0:16:54  549048.6      8.80  504704.4       0.0 u_aes/u_dp/round_keys_r_reg[16]/D
+    0:16:54  549058.8      8.80  504702.3       0.0 u_aes/u_dp/round_keys_r_reg[14]/D
+    0:16:54  549068.0      8.80  504699.6       0.0 u_aes/u_dp/round_keys_r_reg[16]/D
+    0:16:54  549074.6      8.80  504697.2       0.0 u_aes/u_dp/round_keys_r_reg[14]/D
+    0:16:55  549092.6      8.79  504692.6       0.0 u_aes/u_dp/round_keys_r_reg[61]/D
+    0:16:55  549102.8      8.79  504691.5       0.0 u_aes/u_dp/round_keys_r_reg[61]/D
+    0:16:55  549114.2      8.79  504691.3       0.0 u_aes/u_dp/round_keys_r_reg[19]/D
+    0:16:57  549125.9      8.79  504690.9       0.0 u_aes/u_dp/round_keys_r_reg[1]/D
+    0:16:57  549125.6      8.78  504689.5       0.0 u_aes/u_dp/round_keys_r_reg[119]/D
+    0:16:57  549138.1      8.78  504687.5       0.0 u_aes/u_dp/round_keys_r_reg[61]/D
+    0:16:58  549149.3      8.78  504679.5       0.0 u_aes/u_dp/round_keys_r_reg[0]/D
+    0:16:58  549159.2      8.77  504677.8       0.0 u_aes/u_dp/round_keys_r_reg[119]/D
+    0:16:58  549176.0      8.77  504675.7       0.0 u_aes/u_dp/round_keys_r_reg[19]/D
+    0:16:58  549175.0      8.77  504675.0       0.0 u_aes/u_dp/round_keys_r_reg[16]/D
+    0:16:59  549169.4      8.77  504674.8       0.0 u_aes/u_dp/round_keys_r_reg[16]/D
+    0:16:59  549198.3      8.76  504673.3       0.0 u_aes/u_dp/round_keys_r_reg[19]/D
+    0:16:59  549202.7      8.76  504672.3       0.0 u_aes/u_dp/round_keys_r_reg[61]/D
+    0:16:59  549205.2      8.76  504671.2       0.0 u_aes/u_dp/round_keys_r_reg[58]/D
+    0:16:59  549196.8      8.76  504671.2       0.0 u_aes/u_dp/round_keys_r_reg[61]/D
+    0:16:59  549200.9      8.76  504670.7       0.0 u_aes/u_dp/round_keys_r_reg[14]/D
+    0:16:59  549198.6      8.76  504668.9       0.0 u_aes/u_dp/round_keys_r_reg[14]/D
+    0:17:01  549209.8      8.76  504668.2       0.0 u_aes/u_dp/round_keys_r_reg[57]/D
+    0:17:01  549212.3      8.76  504667.2       0.0 u_aes/u_dp/round_keys_r_reg[14]/D
+    0:17:02  549219.4      8.75  504666.3       0.0 u_aes/u_dp/round_keys_r_reg[57]/D
+    0:17:02  549226.3      8.75  504663.3       0.0 u_aes/u_dp/round_keys_r_reg[57]/D
+    0:17:02  549222.2      8.75  504663.3       0.0 u_aes/u_dp/round_keys_r_reg[61]/D
+    0:17:03  549235.9      8.75  504660.5       0.0 u_aes/u_dp/round_keys_r_reg[61]/D
+    0:17:03  549237.0      8.75  504660.2       0.0 u_aes/u_dp/round_keys_r_reg[14]/D
+    0:17:03  549240.0      8.75  504660.0       0.0 u_aes/u_dp/round_keys_r_reg[119]/D
+    0:17:03  549240.0      8.74  504660.0       0.0 u_aes/u_dp/round_keys_r_reg[61]/D
+    0:17:05  549247.9      8.74  504657.9       0.0 u_aes/u_dp/round_keys_r_reg[57]/D
+    0:17:05  549251.5      8.74  504656.8       0.0 u_aes/u_dp/round_keys_r_reg[57]/D
+    0:17:06  549280.4      8.74  504653.0       0.0 u_aes/u_dp/round_keys_r_reg[19]/D
+    0:17:06  549284.5      8.74  504651.9       0.0 u_aes/u_dp/round_keys_r_reg[57]/D
+    0:17:06  549300.8      8.73  504649.4       0.0 u_aes/u_dp/round_keys_r_reg[14]/D
+    0:17:06  549302.3      8.73  504642.9       0.0 u_aes/u_dp/round_keys_r_reg[19]/D
+    0:17:07  549321.3      8.72  504635.6       0.0 u_aes/u_dp/round_keys_r_reg[1]/D
+    0:17:07  549333.5      8.72  504635.2       0.0 u_aes/u_dp/round_keys_r_reg[19]/D
+    0:17:09  549323.9      8.72  504633.4       0.0 u_aes/u_dp/round_keys_r_reg[61]/D
+    0:17:09  549328.7      8.72  504632.9       0.0 u_aes/u_dp/round_keys_r_reg[1]/D
+    0:17:09  549343.7      8.71  504626.2       0.0 u_aes/u_dp/round_keys_r_reg[61]/D
+    0:17:10  549340.9      8.71  504623.3       0.0 u_aes/u_dp/round_keys_r_reg[11]/D
+    0:17:10  549365.8      8.71  504621.3       0.0 u_aes/u_dp/round_keys_r_reg[1]/D
+    0:17:10  549372.7      8.70  504616.1       0.0 u_aes/u_dp/round_keys_r_reg[11]/D
+    0:17:11  549369.6      8.70  504613.2       0.0 u_aes/u_dp/round_keys_r_reg[61]/D
+    0:17:11  549377.8      8.69  504606.8       0.0 u_aes/u_dp/round_keys_r_reg[119]/D
+    0:17:11  549381.3      8.69  504605.9       0.0 u_aes/u_dp/round_keys_r_reg[16]/D
+    0:17:11  549400.4      8.69  504605.2       0.0 u_aes/u_dp/round_keys_r_reg[1]/D
+    0:17:11  549400.1      8.69  504602.1       0.0 u_aes/u_dp/round_keys_r_reg[1]/D
+    0:17:14  549407.7      8.68  504598.1       0.0                          
+    0:17:16  549418.9      8.67  504594.4       0.0                          
+    0:17:17  549420.7      8.67  504592.3       0.0                          
+    0:17:17  549433.7      8.66  504585.6       0.0                          
+    0:17:17  549450.4      8.66  504586.2       0.0                          
+    0:17:17  549456.0      8.66  504585.2       0.0                          
+    0:17:18  549489.1      8.65  504582.1       0.0                          
+    0:17:18  549505.8      8.65  504579.4       0.0                          
+    0:17:18  549528.7      8.64  504577.7       0.0                          
+    0:17:19  549534.3      8.64  504576.0       0.0                          
+    0:17:19  549555.9      8.64  504570.9       0.0                          
+    0:17:19  549573.5      8.63  504565.6       0.0                          
+    0:17:20  549605.0      8.62  504559.7       0.0                          
+    0:17:20  549622.5      8.62  504556.8       0.0                          
+    0:17:20  549634.4      8.61  504552.2       0.0                          
+    0:17:20  549646.6      8.60  504548.1       0.0                          
+    0:17:21  549682.2      8.60  504546.7       0.0                          
+    0:17:21  549709.9      8.59  504541.2       0.0                          
+    0:17:21  549716.5      8.59  504539.7       0.0                          
+    0:17:21  549728.0      8.58  504534.5       0.0                          
+    0:17:21  549750.1      8.58  504533.8       0.0                          
+    0:17:22  549760.8      8.58  504532.6       0.0                          
+    0:17:22  549769.9      8.57  504530.4       0.0                          
+    0:17:22  549780.8      8.56  504527.8       0.0                          
+    0:17:22  549777.0      8.56  504526.0       0.0                          
+    0:17:23  549799.4      8.56  504524.2       0.0                          
+    0:17:23  549828.1      8.55  504521.0       0.0                          
+    0:17:23  549847.4      8.55  504519.5       0.0                          
+    0:17:23  549871.6      8.54  504517.9       0.0                          
+    0:17:24  549872.1      8.54  504516.5       0.0                          
+    0:17:24  549875.1      8.54  504515.2       0.0                          
+    0:17:24  549907.4      8.53  504515.4       0.0                          
+    0:17:24  549946.8      8.53  504510.8       0.0                          
+    0:17:25  549964.6      8.52  504507.6       0.0                          
+    0:17:25  549997.1      8.51  504503.1       0.0                          
+    0:17:25  549986.9      8.51  504498.7       0.0                          
+    0:17:26  549995.8      8.50  504497.9       0.0                          
+    0:17:26  550017.2      8.50  504496.7       0.0                          
+    0:17:26  550030.1      8.50  504494.0       0.0                          
+    0:17:26  550016.9      8.49  504492.4       0.0                          
+    0:17:27  550021.8      8.49  504492.4       0.0                          
+    0:17:27  550030.1      8.49  504489.0       0.0                          
+    0:17:27  550036.8      8.49  504487.7       0.0                          
+    0:17:27  550051.2      8.48  504485.2       0.0                          
+    0:17:28  550079.5      8.48  504484.2       0.0                          
+    0:17:28  550080.0      8.48  504484.2       0.0                          
+    0:17:32  550080.5      8.48  504483.2       0.0                          
+    0:17:38  550082.8      8.48  504518.0       0.0                          
+    0:17:40  550083.8      8.48  504517.9       0.0                          
+    0:17:41  550082.5      8.48  504517.9       0.0                          
+    0:17:41  550070.8      8.48  504517.8       0.0                          
+    0:17:42  550071.3      8.48  504517.7       0.0                          
+    0:17:44  550067.3      8.48  504517.7       0.0                          
+    0:17:45  550065.2      8.48  504517.6       0.0                          
+    0:17:46  550068.0      8.48  503943.2       0.0                          
+    0:17:46  550064.7      8.48  503749.8       0.0                          
+    0:17:47  550070.8      8.48  503453.7       0.0                          
+    0:17:47  550072.1      8.48  503285.9       0.0                          
+    0:17:48  550083.0      8.48  502225.4       0.0                          
+    0:17:52  550076.9      8.48  502110.8       0.0                          
+    0:17:53  550081.7      8.48  501608.1       0.0                          
+    0:17:54  550092.2      8.48  500860.7       0.0                          
+    0:17:54  550090.1      8.48  500835.3       0.0                          
+    0:17:55  550085.6      8.48  500758.8       0.0                          
+    0:17:55  550080.2      8.48  500588.6       0.0                          
+    0:17:56  550088.9      8.48  483680.4       0.0                          
+    0:17:57  550088.1      8.48  483544.3       0.0                          
+    0:17:57  550103.6      8.48  483260.2       0.0                          
+    0:17:57  550124.9      8.48  483208.0       0.0                          
+    0:17:57  550123.7      8.48  482963.9       0.0                          
+    0:17:58  550117.1      8.48  482782.2       0.0                          
+    0:17:58  550115.0      8.48  482706.4       0.0                          
+    0:17:58  550123.7      8.48  482330.4       0.0                          
+    0:17:58  550130.5      8.48  482220.9       0.0                          
+    0:17:59  550129.3      8.48  481725.5       0.0                          
+    0:17:59  550133.6      8.48  481580.3       0.0                          
+    0:17:59  550129.5      8.48  481425.6       0.0                          
+    0:17:59  550150.9      8.48  481265.2       0.0                          
+    0:17:59  550169.2      8.48  481137.4       0.0                          
+    0:18:00  550172.7      8.48  480656.5       0.0                          
+    0:18:01  550174.5      8.48  480294.5       0.0                          
+    0:18:02  550186.7      8.48  479877.4       0.0                          
+    0:18:02  550180.6      8.48  479633.6       0.0                          
+    0:18:02  550179.3      8.48  479581.8       0.0                          
+    0:18:02  550190.3      8.48  479464.5       0.0                          
+    0:18:02  550206.8      8.48  479400.8       0.0                          
+    0:18:04  550213.6      8.48  478645.1       0.0                          
+    0:18:04  550232.7      8.48  478261.3       0.0                          
+    0:18:04  550229.4      8.48  478157.3       0.0                          
+    0:18:04  550246.9      8.48  477744.2       0.0                          
+    0:18:04  550243.4      8.48  477516.0       0.0                          
+    0:18:05  550227.1      8.48  477316.2       0.0                          
+    0:18:05  550280.0      8.48  477080.0       0.0                          
+    0:18:05  550293.2      8.48  476594.1       0.0                          
+    0:18:06  550292.7      8.48  476500.8       0.0                          
+    0:18:06  550337.2      8.48  476391.7       0.0                          
+    0:18:06  550343.0      8.48  476352.7       0.0                          
+    0:18:06  550332.3      8.48  476143.3       0.0                          
+    0:18:06  550337.9      8.48  475986.6       0.0                          
+    0:18:07  550365.6      8.48  475774.5       0.0                          
+    0:18:07  550378.8      8.48  475688.1       0.0                          
+    0:18:07  550372.7      8.48  475619.2       0.0                          
+    0:18:08  550381.6      8.48  475338.5       0.0                          
+    0:18:08  550376.8      8.48  474987.4       0.0                          
+    0:18:08  550387.5      8.48  474795.5       0.0                          
+    0:18:08  550377.8      8.48  474643.5       0.0                          
+    0:18:08  550374.5      8.48  474493.6       0.0                          
+    0:18:08  550394.8      8.48  474328.8       0.0                          
+    0:18:08  550415.2      8.48  474170.3       0.0                          
+    0:18:09  550414.4      8.48  474101.0       0.0                          
+    0:18:09  550408.8      8.48  473971.6       0.0                          
+    0:18:09  550403.0      8.48  473848.1       0.0                          
+    0:18:09  550415.2      8.48  473725.7       0.0                          
+    0:18:09  550421.3      8.48  473527.4       0.0                          
+    0:18:09  550412.9      8.48  473398.2       0.0                          
+    0:18:09  550418.7      8.48  473307.9       0.0                          
+    0:18:09  550411.9      8.48  473166.4       0.0                          
+    0:18:10  550405.0      8.48  473024.2       0.0                          
+    0:18:10  550403.7      8.48  472879.3       0.0                          
+    0:18:10  550413.9      8.48  472573.4       0.0                          
+    0:18:10  550405.8      8.48  472439.7       0.0                          
+    0:18:10  550412.6      8.48  472317.0       0.0                          
+    0:18:10  550428.9      8.48  472147.7       0.0                          
+    0:18:10  550428.4      8.48  472001.1       0.0                          
+    0:18:11  550422.8      8.48  471735.9       0.0                          
+    0:18:11  550437.0      8.48  471590.0       0.0                          
+    0:18:11  550441.1      8.48  471448.2       0.0                          
+    0:18:11  550432.7      8.48  471310.8       0.0                          
+    0:18:11  550422.5      8.48  470968.8       0.0                          
+    0:18:12  550413.9      8.48  470421.1       0.0                          
+    0:18:12  550421.3      8.48  470183.0       0.0                          
+    0:18:12  550441.6      8.48  470031.2       0.0                          
+    0:18:12  550436.8      8.48  469947.2       0.0                          
+    0:18:12  550443.9      8.48  469763.2       0.0                          
+    0:18:12  550464.2      8.48  469603.2       0.0                          
+    0:18:12  550484.6      8.48  469441.7       0.0                          
+    0:18:12  550504.9      8.48  469284.4       0.0                          
+    0:18:13  550504.9      8.48  469171.6       0.0                          
+    0:18:13  550556.7      8.48  469144.1       0.0                          
+    0:18:13  550579.1      8.48  468986.7       0.0                          
+    0:18:13  550599.4      8.48  468828.0       0.0                          
+    0:18:13  550599.7      8.48  468715.1       0.0                          
+    0:18:13  550620.0      8.48  468554.8       0.0                          
+    0:18:13  550634.0      8.48  468402.4       0.0                          
+    0:18:14  550630.9      8.48  468310.7       0.0                          
+    0:18:14  550628.1      8.48  468116.3       0.0                          
+    0:18:14  550603.8      8.48  467942.3       0.0                          
+    0:18:14  550601.7      8.48  467838.0       0.0                          
+    0:18:14  550601.7      8.48  467785.0       0.0                          
+    0:18:14  550611.4      8.48  467369.2       0.0                          
+    0:18:15  550615.9      8.48  467132.1       0.0                          
+    0:18:15  550617.2      8.48  467020.3       0.0                          
+    0:18:15  550617.7      8.48  466972.7       0.0                          
+    0:18:15  550612.6      8.48  466757.4       0.0                          
+    0:18:15  550628.9      8.48  466571.5       0.0                          
+    0:18:15  550632.0      8.48  466431.6       0.0                          
+    0:18:16  550624.8      8.48  465206.3       0.0                          
+    0:18:16  550629.7      8.48  465108.3       0.0                          
+    0:18:16  550635.5      8.48  465012.8       0.0                          
+    0:18:16  550623.8      8.48  464830.8       0.0                          
+    0:18:16  550621.8      8.48  464780.0       0.0                          
+    0:18:17  550608.6      8.48  455111.8       0.0                          
+    0:18:17  550606.5      8.48  455086.9       0.0                          
+    0:18:17  550599.7      8.48  454788.8       0.0                          
+    0:18:18  550592.8      8.48  454711.5       0.0                          
+    0:18:18  550594.6      8.48  454602.7       0.0                          
+    0:18:18  550592.3      8.48  454568.9       0.0                          
+    0:18:18  550600.4      8.48  454252.3       0.0                          
+    0:18:18  550595.6      8.48  454111.2       0.0                          
+    0:18:19  550598.2      8.48  453983.8       0.0                          
+    0:18:19  550597.4      8.48  453808.9       0.0                          
+    0:18:19  550611.6      8.48  453665.9       0.0                          
+    0:18:19  550607.6      8.48  453366.2       0.0                          
+    0:18:19  550604.8      8.48  452953.0       0.0                          
+    0:18:20  550600.2      8.48  452897.9       0.0                          
+    0:18:20  550594.9      8.48  452800.3       0.0                          
+    0:18:20  550589.8      8.48  452423.8       0.0                          
+    0:18:20  550581.1      8.48  451414.8       0.0                          
+    0:18:20  550597.4      8.48  451284.1       0.0                          
+    0:18:21  550599.4      8.48  451156.7       0.0                          
+    0:18:21  550597.7      8.48  450562.5       0.0                          
+    0:18:21  550597.4      8.48  450159.9       0.0                          
+    0:18:22  550598.9      8.48  449636.8       0.0                          
+    0:18:22  550599.9      8.48  449441.1       0.0                          
+    0:18:22  550592.6      8.48  449211.5       0.0                          
+    0:18:22  550587.5      8.48  448808.5       0.0                          
+    0:18:23  550578.8      8.48  448649.9       0.0                          
+    0:18:23  550605.8      8.48  448578.2       0.0                          
+    0:18:23  550626.1      8.48  448430.8       0.0                          
+    0:18:23  550627.6      8.48  448413.0       0.0                          
+    0:18:23  550674.4      8.48  448351.6       0.0                          
+    0:18:23  550696.5      8.48  448266.2       0.0                          
+    0:18:23  550696.5      8.48  448220.3       0.0                          
+    0:18:24  550691.4      8.48  448179.2       0.0                          
+    0:18:24  550689.9      8.48  447891.2       0.0                          
+    0:18:25  550694.2      8.48  447709.9       0.0                          
+    0:18:25  550693.5      8.48  447622.9       0.0                          
+    0:18:25  550685.8      8.48  447444.6       0.0                          
+    0:18:25  550689.1      8.48  447167.6       0.0                          
+    0:18:25  550695.5      8.48  447020.1       0.0                          
+    0:18:26  550704.1      8.48  446500.3       0.0                          
+    0:18:26  550705.4      8.48  446492.3       0.0                          
+    0:18:27  550718.1      8.48  446005.0       0.0                          
+    0:18:27  550727.3      8.48  445915.9       0.0                          
+    0:18:27  550741.5      8.48  445763.2       0.0                          
+    0:18:27  550792.3      8.48  445673.0       0.0                          
+    0:18:28  550805.0      8.48  445498.7       0.0                          
+    0:18:28  550803.0      8.48  445462.6       0.0                          
+    0:18:28  550800.7      8.48  445386.9       0.0                          
+    0:18:28  550794.6      8.48  445272.3       0.0                          
+    0:18:28  550788.0      8.48  445041.0       0.0                          
+    0:18:29  550785.2      8.48  444953.2       0.0                          
+    0:18:29  550781.4      8.48  444776.9       0.0                          
+    0:18:29  550782.4      8.48  444188.9       0.0                          
+    0:18:30  550776.1      8.48  444088.2       0.0                          
+    0:18:30  550771.2      8.48  443943.0       0.0                          
+    0:18:30  550771.2      8.48  443935.8       0.0                          
+    0:18:30  550777.8      8.48  443822.7       0.0                          
+    0:18:30  550808.3      8.48  443781.0       0.0                          
+    0:18:31  550813.7      8.48  443709.1       0.0                          
+    0:18:31  550812.1      8.48  443537.5       0.0                          
+    0:18:31  550812.1      8.48  443492.7       0.0                          
+    0:18:31  550817.2      8.48  443413.1       0.0                          
+    0:18:31  550811.1      8.48  443340.8       0.0                          
+    0:18:31  550818.2      8.48  443296.9       0.0                          
+    0:18:31  550823.3      8.48  443229.5       0.0                          
+    0:18:31  550856.4      8.48  443170.2       0.0                          
+    0:18:31  550877.2      8.48  443072.8       0.0                          
+    0:18:32  550874.7      8.48  443047.1       0.0                          
+    0:18:32  550874.7      8.48  443040.9       0.0                          
+    0:18:33  550874.7      8.48  443034.9       0.0                          
+    0:18:33  550881.3      8.48  442426.9       0.0                          
+    0:18:34  550896.0      8.48  442320.9       0.0                          
+    0:18:35  550900.1      8.48  442153.1       0.0                          
+    0:18:35  550913.6      8.48  441996.7       0.0                          
+    0:18:35  550887.6      8.48  441816.7       0.0                          
+    0:18:35  550881.5      8.48  441722.8       0.0                          
+    0:18:35  550877.5      8.48  441680.1       0.0                          
+    0:18:36  550877.5      8.48  441668.8       0.0                          
+    0:18:36  550870.9      8.48  441527.5       0.0                          
+    0:18:36  550871.9      8.48  441438.9       0.0                          
+    0:18:37  550846.5      8.48  440990.2       0.0                          
+    0:18:37  550841.1      8.48  440589.4       0.0                          
+    0:18:37  550843.2      8.48  440473.2       0.0                          
+    0:18:38  550845.9      8.48  440370.5       0.0                          
+    0:18:38  550842.9      8.48  440228.6       0.0                          
+    0:18:38  550837.8      8.48  440096.8       0.0                          
+    0:18:39  550827.9      8.48  440048.3       0.0                          
+    0:18:39  550823.1      8.48  439943.9       0.0                          
+    0:18:39  550821.0      8.48  439921.7       0.0                          
+    0:18:39  550814.4      8.48  439652.8       0.0                          
+    0:18:40  550815.5      8.48  439411.5       0.0                          
+    0:18:40  550811.4      8.48  439383.6       0.0                          
+    0:18:40  550807.8      8.48  439120.9       0.0                          
+    0:18:40  550809.1      8.48  439022.6       0.0                          
+    0:18:40  550817.2      8.48  438747.6       0.0                          
+    0:18:40  550827.9      8.48  438622.3       0.0                          
+    0:18:41  550836.0      8.48  438511.0       0.0                          
+    0:18:41  550830.2      8.48  438207.6       0.0                          
+    0:18:42  550830.2      8.48  438133.6       0.0                          
+    0:18:42  550826.1      8.48  438079.6       0.0                          
+    0:18:42  550828.7      8.48  437903.8       0.0                          
+    0:18:43  550822.3      8.48  437874.7       0.0                          
+    0:18:43  550817.5      8.48  437799.3       0.0                          
+    0:18:43  550811.4      8.48  437695.9       0.0                          
+    0:18:44  550804.8      8.48  437614.4       0.0                          
+    0:18:44  550801.2      8.48  437527.9       0.0                          
+    0:18:44  550802.0      8.48  437409.5       0.0                          
+    0:18:44  550800.5      8.48  437302.0       0.0                          
+    0:18:44  550808.6      8.48  437291.7       0.0                          
+    0:18:45  550807.3      8.48  437275.4       0.0                          
+    0:18:45  550813.9      8.48  437178.0       0.0                          
+    0:18:45  550813.9      8.48  437176.2       0.0                          
+    0:18:45  550808.1      8.48  437048.7       0.0                          
+    0:18:45  550807.1      8.48  436931.1       0.0                          
+    0:18:45  550818.0      8.48  436822.2       0.0                          
+    0:18:46  550808.3      8.48  436652.7       0.0                          
+    0:18:46  550803.0      8.48  436587.9       0.0                          
+    0:18:46  550808.3      8.48  436546.2       0.0                          
+    0:18:46  550809.1      8.48  436454.2       0.0                          
+    0:18:47  550833.0      8.48  436399.7       0.0                          
+    0:18:47  550843.9      8.48  436342.0       0.0                          
+    0:18:47  550836.3      8.48  436298.8       0.0                          
+    0:18:47  550834.3      8.48  436278.9       0.0                          
+    0:18:48  550832.5      8.48  430978.2       0.0                          
+    0:18:48  550828.2      8.48  430788.7       0.0                          
+    0:18:49  550828.2      8.48  430687.4       0.0                          
+    0:18:49  550819.0      8.48  430558.7       0.0                          
+    0:18:49  550821.0      8.48  430502.5       0.0                          
+    0:18:49  550826.6      8.48  430196.8       0.0                          
+    0:18:49  550829.9      8.48  430107.2       0.0                          
+    0:18:49  550829.9      8.48  430106.1       0.0                          
+    0:18:50  550825.9      8.48  429946.4       0.0                          
+    0:18:50  550854.3      8.48  429891.7       0.0                          
+    0:18:50  550848.5      8.48  429802.1       0.0                          
+    0:18:50  550853.1      8.48  429785.8       0.0                          
+    0:18:50  550861.7      8.48  429670.9       0.0                          
+    0:18:50  550869.3      8.48  429384.8       0.0                          
+    0:18:51  550866.0      8.48  429275.3       0.0                          
+    0:18:51  550860.7      8.48  429235.3       0.0                          
+    0:18:51  550851.8      8.48  429107.1       0.0                          
+    0:18:51  550847.7      8.48  429088.8       0.0                          
+    0:18:52  550844.9      8.48  429014.4       0.0                          
+    0:18:52  550870.3      8.48  428897.2       0.0                          
+    0:18:52  550870.3      8.48  428762.0       0.0                          
+    0:18:52  550873.9      8.48  428533.8       0.0                          
+    0:18:52  550888.4      8.48  428458.5       0.0                          
+    0:18:52  550913.6      8.48  428349.7       0.0                          
+    0:18:52  550924.2      8.48  428329.1       0.0                          
+    0:18:53  550919.7      8.48  428218.3       0.0                          
+    0:18:53  550931.9      8.48  428081.7       0.0                          
+    0:18:53  550941.3      8.48  428020.9       0.0                          
+    0:18:53  550961.6      8.48  427874.2       0.0                          
+    0:18:53  550964.9      8.48  427813.4       0.0                          
+    0:18:53  550962.9      8.48  427793.4       0.0                          
+    0:18:54  550971.0      8.48  427417.2       0.0                          
+    0:18:54  550979.4      8.48  427410.8       0.0                          
+    0:18:54  550978.9      8.48  427405.0       0.0                          
+    0:18:54  550988.3      8.48  427366.9       0.0                          
+    0:18:54  550995.9      8.48  427346.8       0.0                          
+    0:18:55  551000.0      8.48  427183.5       0.0                          
+    0:18:55  550997.9      8.48  427146.5       0.0                          
+    0:18:55  550988.3      8.48  426979.2       0.0                          
+    0:18:55  550988.5      8.48  426964.8       0.0                          
+    0:18:55  550987.8      8.48  426918.1       0.0                          
+    0:18:55  550989.8      8.48  426851.0       0.0                          
+    0:18:56  550997.4      8.48  426456.8       0.0                          
+    0:18:56  551002.2      8.48  426540.0       0.0                          
+    0:18:56  551022.6      8.48  426529.2       0.0                          
+    0:18:56  551032.7      8.48  426424.7       0.0                          
+    0:18:56  551033.5      8.48  426421.7       0.0                          
+    0:18:57  551050.5      8.48  426175.4       0.0                          
+    0:18:57  551048.5      8.48  425682.6       0.0                          
+    0:18:57  551054.1      8.48  425540.7       0.0                          
+    0:18:58  551069.6      8.48  425406.1       0.0                          
+    0:18:58  551072.6      8.48  425397.4       0.0                          
+    0:18:58  551084.8      8.48  425362.0       0.0                          
+    0:18:58  551081.8      8.48  425076.3       0.0                          
+    0:18:58  551094.2      8.48  424952.2       0.0                          
+    0:18:59  551102.9      8.48  424895.4       0.0                          
+    0:18:59  551098.6      8.48  424673.3       0.0                          
+    0:18:59  551096.3      8.48  424624.9       0.0                          
+    0:19:00  551096.3      8.48  424618.4       0.0                          
+    0:19:00  551095.8      8.48  424586.0       0.0                          
+    0:19:00  551092.7      8.48  424463.2       0.0                          
+    0:19:00  551083.6      8.48  424375.7       0.0                          
+    0:19:01  551086.4      8.48  424328.7       0.0                          
+    0:19:01  551096.0      8.48  424192.5       0.0                          
+    0:19:01  551099.3      8.48  424112.5       0.0                          
+    0:19:02  551097.3      8.48  424089.1       0.0                          
+    0:19:02  551097.3      8.48  424085.2       0.0                          
+    0:19:02  551102.4      8.48  423969.4       0.0                          
+    0:19:02  551115.1      8.48  423952.9       0.0                          
+    0:19:03  551105.4      8.48  423846.8       0.0                          
+    0:19:03  551104.9      8.48  423789.5       0.0                          
+    0:19:03  551104.9      8.48  423786.9       0.0                          
+    0:19:03  551101.4      8.48  423680.0       0.0                          
+    0:19:03  551107.5      8.48  423587.2       0.0                          
+    0:19:03  551107.5      8.48  423577.8       0.0                          
+    0:19:03  551125.8      8.48  423533.5       0.0                          
+    0:19:04  551129.8      8.48  423496.4       0.0                          
+    0:19:04  551144.3      8.48  423436.0       0.0                          
+    0:19:04  551170.0      8.48  423376.6       0.0                          
+    0:19:04  551309.0      8.48  423238.7       0.0                          
+    0:19:04  551308.2      8.48  423144.0       0.0                          
+    0:19:04  551323.2      8.48  422978.1       0.0                          
+    0:19:05  551330.9      8.48  422894.9       0.0                          
+    0:19:05  551341.3      8.48  422852.0       0.0                          
+    0:19:05  551347.1      8.48  422811.3       0.0                          
+    0:19:05  551347.6      8.48  422780.8       0.0                          
+    0:19:05  551331.6      8.48  422740.1       0.0                          
+    0:19:06  551338.0      8.48  422463.8       0.0                          
+    0:19:06  551336.2      8.48  422292.2       0.0                          
+    0:19:06  551328.6      8.48  422277.8       0.0                          
+    0:19:06  551317.6      8.48  422220.9       0.0                          
+    0:19:07  551317.6      8.48  422211.0       0.0                          
+    0:19:07  551315.6      8.48  422103.7       0.0                          
+    0:19:07  551318.9      8.48  422023.9       0.0                          
+    0:19:07  551354.5      8.48  421866.8       0.0                          
+    0:19:07  551364.9      8.48  421762.1       0.0                          
+    0:19:07  551382.7      8.48  421679.6       0.0                          
+    0:19:08  551389.6      8.48  421597.6       0.0                          
+    0:19:08  551391.6      8.48  421554.6       0.0                          
+    0:19:08  551390.8      8.48  421482.3       0.0                          
+    0:19:08  551395.9      8.48  421414.8       0.0                          
+    0:19:09  551393.1      8.48  421116.7       0.0                          
+    0:19:09  551384.0      8.48  421070.6       0.0                          
+    0:19:09  551408.9      8.48  421002.2       0.0                          
+    0:19:09  551400.5      8.48  420963.8       0.0                          
+    0:19:09  551400.5      8.48  420928.3       0.0                          
+    0:19:09  551404.6      8.48  420804.2       0.0                          
+    0:19:10  551392.6      8.48  420691.9       0.0                          
+    0:19:10  551392.6      8.48  420660.8       0.0                          
+    0:19:10  551392.6      8.48  420653.0       0.0                          
+    0:19:10  551391.3      8.48  420381.8       0.0                          
+    0:19:11  551385.8      8.48  420220.4       0.0                          
+    0:19:11  551379.7      8.48  420156.2       0.0                          
+    0:19:12  551379.7      8.48  420097.7       0.0                          
+    0:19:12  551375.6      8.48  420050.0       0.0                          
+    0:19:12  551413.2      8.48  419835.5       0.0                          
+    0:19:12  551412.4      8.48  419812.3       0.0                          
+    0:19:12  551412.4      8.48  419805.8       0.0                          
+    0:19:13  551412.4      8.48  419794.1       0.0                          
+    0:19:13  551412.4      8.48  419778.5       0.0                          
+    0:19:13  551412.4      8.48  419770.8       0.0                          
+    0:19:13  551401.3      8.48  419748.4       0.0                          
+    0:19:14  551382.2      8.48  419692.9       0.0                          
+    0:19:14  551380.2      8.48  419662.7       0.0                          
+    0:19:14  551375.3      8.48  419584.5       0.0                          
+    0:19:14  551369.0      8.48  419553.3       0.0                          
+    0:19:14  551367.5      8.48  419467.7       0.0                          
+    0:19:14  551367.5      8.48  419466.4       0.0                          
+    0:19:15  551377.6      8.48  419416.2       0.0                          
+    0:19:15  551377.6      8.48  419410.2       0.0                          
+    0:19:15  551377.6      8.48  419387.7       0.0                          
+    0:19:15  551376.1      8.48  419364.2       0.0                          
+    0:19:15  551375.1      8.48  419252.8       0.0                          
+    0:19:15  551379.7      8.48  419238.2       0.0                          
+    0:19:16  551386.3      8.48  419235.4       0.0                          
+    0:19:16  551392.4      8.48  419233.8       0.0                          
+    0:19:16  551400.2      8.48  419231.9       0.0                          
+
+
+  Beginning Area-Recovery Phase  (cleanup)
+  -----------------------------
+
+                                  TOTAL                                      
+   ELAPSED            WORST NEG   SETUP    DESIGN                            
+    TIME      AREA      SLACK     COST    RULE COST         ENDPOINT         
+  --------- --------- --------- --------- --------- -------------------------
+    0:19:16  551400.2      8.48  419231.9       0.0                          
+    0:19:17  551400.2      8.48  419231.9       0.0                          
+    0:19:31  549249.2      8.48  414387.0       0.0                          
+    0:19:35  548636.2      8.48  412897.6       0.0                          
+    0:19:38  548302.5      8.48  412792.7       0.0                          
+    0:19:41  548185.3      8.48  412788.3       0.0                          
+    0:19:43  548106.8      8.48  412783.1       0.0                          
+    0:19:45  548053.4      8.48  412780.6       0.0                          
+    0:19:48  547997.5      8.48  412791.2       0.0                          
+    0:19:49  547934.0      8.48  412794.0       0.0                          
+    0:19:51  547866.4      8.48  412797.6       0.0                          
+    0:19:53  547805.4      8.48  412808.8       0.0                          
+    0:19:53  547767.2      8.48  412810.1       0.0                          
+    0:19:54  547735.5      8.48  412807.2       0.0                          
+    0:19:55  547710.1      8.48  412806.2       0.0                          
+    0:19:56  547683.1      8.48  412804.5       0.0                          
+    0:19:56  547662.0      8.48  412802.7       0.0                          
+    0:19:57  547646.0      8.48  412800.6       0.0                          
+    0:19:57  547635.9      8.48  412800.1       0.0                          
+    0:19:58  547630.8      8.48  412799.6       0.0                          
+    0:19:58  547628.2      8.48  412799.6       0.0                          
+    0:19:58  547625.7      8.48  412799.6       0.0                          
+    0:19:58  547623.1      8.48  412799.6       0.0                          
+    0:19:59  547620.6      8.48  412799.6       0.0                          
+    0:19:59  547618.1      8.48  412799.6       0.0                          
+    0:19:59  547615.5      8.48  412799.6       0.0                          
+    0:19:59  547613.0      8.48  412799.6       0.0                          
+    0:19:59  547610.4      8.48  412799.6       0.0                          
+    0:19:59  547610.4      8.48  412799.6       0.0                          
+    0:20:01  547610.4      8.48  412799.6       0.0                          
+    0:20:04  546683.3      8.55  405965.3       0.0                          
+    0:20:04  546411.6      8.57  406004.6       0.0                          
+    0:20:05  546313.0      8.58  406010.7       0.0                          
+    0:20:05  546311.0      8.58  406010.7       0.0                          
+    0:20:06  546311.0      8.58  406010.7       0.0                          
+    0:20:06  546311.0      8.58  406010.7       0.0                          
+    0:20:06  546311.0      8.58  406010.7       0.0                          
+    0:20:06  546311.0      8.58  406010.7       0.0                          
+    0:20:08  546347.6      8.58  406003.1       0.0 u_memory/read_data_reg[2]/D
+    0:20:09  546358.0      8.58  406000.9       0.0 u_memory/read_data_reg[4]/D
+    0:20:10  546367.7      8.58  405998.2       0.0 u_memory/read_data_reg[27]/D
+    0:20:10  546360.1      8.58  405998.1       0.0 u_memory/read_data_reg[2]/D
+    0:20:11  546348.6      8.58  405997.9       0.0 u_memory/read_data_reg[2]/D
+    0:20:11  546346.1      8.58  405998.2       0.0 u_memory/read_data_reg[2]/D
+    0:20:12  546346.8      8.58  405998.0       0.0 u_memory/read_data_reg[2]/D
+    0:20:13  546342.8      8.58  405994.2       0.0 u_memory/read_data_reg[2]/D
+    0:20:13  546333.9      8.58  405993.8       0.0 u_memory/read_data_reg[2]/D
+    0:20:13  546322.4      8.58  405993.4       0.0 u_memory/read_data_reg[2]/D
+    0:20:15  546316.8      8.58  405991.2       0.0 u_memory/read_data_reg[2]/D
+    0:20:15  546323.7      8.58  405989.2       0.0 u_memory/read_data_reg[2]/D
+    0:20:15  546327.3      8.58  405987.7       0.0 u_memory/read_data_reg[2]/D
+    0:20:18  546326.0      8.58  405986.7       0.0 u_spi/rx_frame_o_reg[0]/D
+    0:20:20  546333.6      8.58  405988.4       0.0 u_spi/spi_miso_reg/D     
+    0:20:21  546352.2      8.53  405981.1       0.0 u_aes/u_dp/round_keys_r_reg[0]/D
+    0:20:21  546363.4      8.53  405975.8       0.0 u_aes/u_dp/round_keys_r_reg[0]/D
+    0:20:21  546370.5      8.52  405968.6       0.0 u_aes/u_dp/round_keys_r_reg[0]/D
+    0:20:21  546375.8      8.51  405967.0       0.0 u_aes/u_dp/round_keys_r_reg[0]/D
+    0:20:21  546375.8      8.51  405966.8       0.0 u_aes/u_dp/round_keys_r_reg[0]/D
+    0:20:21  546397.9      8.50  405948.1       0.0 u_aes/u_dp/round_keys_r_reg[21]/D
+    0:20:21  546411.1      8.49  405943.9       0.0 u_aes/u_dp/round_keys_r_reg[11]/D
+    0:20:22  546414.2      8.49  405937.7       0.0 u_aes/u_dp/round_keys_r_reg[58]/D
+    0:20:22  546423.3      8.48  405934.4       0.0 u_aes/u_dp/round_keys_r_reg[0]/D
+    0:20:22  546425.6      8.47  405930.4       0.0 u_aes/u_dp/round_keys_r_reg[14]/D
+    0:20:22  546448.5      8.46  405926.8       0.0 u_aes/u_dp/round_keys_r_reg[57]/D
+    0:20:23  546488.4      8.46  405924.9       0.0 u_aes/u_dp/round_keys_r_reg[0]/D
+    0:20:28  546488.4      8.46  405924.9       0.0 u_memory/read_data_reg[2]/D
+    0:20:36  546520.7      8.46  405924.6       0.0                          
+    0:20:37  546525.0      8.46  405921.5       0.0                          
+    0:20:37  546557.5      8.45  405918.6       0.0                          
+    0:20:39  546575.3      8.44  406119.1       0.0                          
+    0:20:39  546590.8      8.43  406115.7       0.0                          
+    0:20:39  546598.7      8.43  406113.4       0.0                          
+    0:20:39  546608.9      8.43  406111.2       0.0                          
+    0:20:40  546617.5      8.42  406109.2       0.0                          
+    0:20:40  546633.8      8.42  406108.9       0.0                          
+    0:20:40  546641.6      8.42  406107.5       0.0                          
+    0:20:41  546641.1      8.42  406107.5       0.0                          
+    0:20:41  546646.2      8.42  406104.3       0.0                          
+    0:20:42  546658.4      8.42  406101.0       0.0                          
+    0:20:42  546678.0      8.42  406091.5       0.0                          
+    0:20:42  546677.7      8.42  406082.1       0.0                          
+    0:20:43  546682.3      8.42  406078.4       0.0                          
+    0:20:43  546682.3      8.42  406078.2       0.0                          
+    0:20:43  546682.3      8.42  406076.9       0.0                          
+    0:20:44  546690.4      8.42  406061.0       0.0                          
+    0:20:44  546700.6      8.42  406051.3       0.0                          
+    0:20:44  546700.6      8.41  406051.3       0.0                          
+    0:20:45  546703.9      8.41  406049.3       0.0                          
+    0:20:45  546707.7      8.41  406045.8       0.0                          
+    0:20:47  546737.7      8.41  406041.9       0.0                          
+    0:20:47  546739.5      8.41  406041.4       0.0                          
+    0:20:48  546739.0      8.41  406040.0       0.0                          
+    0:20:49  546736.9      8.41  406040.0       0.0                          
+    0:20:49  546735.2      8.41  406039.8       0.0                          
+    0:20:49  546741.0      8.41  406039.2       0.0                          
+    0:20:49  546739.7      8.41  406039.0       0.0                          
+    0:20:50  546738.5      8.41  406038.9       0.0                          
+    0:20:50  546738.2      8.41  406038.8       0.0                          
+    0:20:51  546738.2      8.41  406038.8       0.0                          
+    0:20:52  546736.2      8.41  406038.5       0.0                          
+    0:20:53  546734.9      8.41  406038.4       0.0                          
+    0:20:53  546754.0      8.41  406038.2       0.0                          
+    0:20:54  546754.7      8.41  406037.4       0.0                          
+    0:20:58  546751.9      8.41  406041.4       0.0                          
+    0:21:00  546755.5      8.41  406041.2       0.0                          
+    0:21:01  546753.0      8.41  406041.2       0.0                          
+    0:21:01  546753.0      8.41  406038.3       0.0                          
+    0:21:02  546772.5      8.41  405369.0       0.0                          
+    0:21:03  546790.3      8.41  404736.6       0.0                          
+    0:21:03  546811.2      8.41  403768.4       0.0                          
+    0:21:03  546826.2      8.41  403457.6       0.0                          
+    0:21:04  546826.7      8.41  403413.9       0.0                          
+    0:21:05  546831.7      8.41  403167.4       0.0                          
+    0:21:05  546830.2      8.41  403127.9       0.0                          
+    0:21:09  546834.3      8.41  402506.8       0.0                          
+    0:21:09  546844.2      8.41  402425.3       0.0                          
+    0:21:09  546852.3      8.41  402382.0       0.0                          
+    0:21:09  546867.1      8.41  402357.3       0.0                          
+    0:21:11  546864.3      8.41  402101.3       0.0                          
+    0:21:12  546863.3      8.41  402096.8       0.0                          
+    0:21:12  546866.8      8.41  402178.2       0.0                          
+    0:21:13  546869.1      8.41  401853.8       0.0                          
+    0:21:13  546865.0      8.41  401822.5       0.0                          
+    0:21:13  546873.7      8.41  401678.5       0.0                          
+    0:21:13  546874.2      8.41  401652.2       0.0                          
+    0:21:14  546880.3      8.41  401610.5       0.0                          
+    0:21:14  546884.4      8.41  401581.2       0.0                          
+    0:21:14  546886.4      8.41  401618.3       0.0                          
+    0:21:15  546886.4      8.41  401447.9       0.0                          
+    0:21:16  546886.9      8.41  401419.6       0.0                          
+    0:21:16  546888.9      8.41  401413.7       0.0                          
+    0:21:17  546892.0      8.41  401410.8       0.0                          
+    0:21:17  546907.5      8.41  400871.9       0.0                          
+    0:21:17  546909.0      8.41  400854.2       0.0                          
+    0:21:17  546917.4      8.41  400791.4       0.0                          
+    0:21:18  546916.9      8.41  400362.9       0.0                          
+    0:21:18  546914.6      8.41  400331.1       0.0                          
+    0:21:19  546917.6      8.41  400380.1       0.0                          
+    0:21:19  546920.2      8.41  400346.5       0.0                          
+    0:21:20  546926.8      8.41  399341.6       0.0                          
+    0:21:20  546929.3      8.41  399281.0       0.0                          
+    0:21:20  546935.2      8.41  399154.3       0.0                          
+    0:21:20  546946.6      8.41  399140.4       0.0                          
+    0:21:21  546951.2      8.41  399123.9       0.0                          
+    0:21:21  546968.2      8.41  399018.2       0.0                          
+    0:21:21  546983.2      8.41  398628.6       0.0                          
+    0:21:21  546988.6      8.41  398617.9       0.0                          
+    0:21:21  547002.0      8.41  398515.6       0.0                          
+    0:21:21  547004.6      8.41  398509.3       0.0                          
+    0:21:22  547016.0      8.41  398472.6       0.0                          
+    0:21:22  547042.7      8.41  398417.0       0.0                          
+    0:21:22  547045.2      8.41  398409.6       0.0                          
+    0:21:22  547050.8      8.41  398373.2       0.0                          
+    0:21:22  547068.6      8.41  398285.7       0.0                          
+    0:21:22  547076.7      8.41  398250.3       0.0                          
+    0:21:22  547101.1      8.41  398159.7       0.0                          
+    0:21:23  547116.6      8.41  398129.6       0.0                          
+    0:21:24  547131.9      8.41  398127.8       0.0 u_memory/read_data_reg[6]/D
+    0:21:24  547136.0      8.41  398127.5       0.0 u_memory/read_data_reg[9]/D
+    0:21:24  547142.3      8.41  398126.9       0.0 u_memory/read_data_reg[9]/D
+    0:21:26  547160.9      8.41  398126.7       0.0 u_memory/read_data_reg[6]/D
+    0:21:26  547169.5      8.41  398125.9       0.0 u_memory/read_data_reg[6]/D
+    0:21:26  547197.7      8.41  398125.6       0.0 u_memory/read_data_reg[0]/D
+    0:21:27  547198.2      8.41  398127.3       0.0 u_memory/read_data_reg[3]/D
+    0:21:28  547199.5      8.41  398127.1       0.0 u_memory/read_data_reg[3]/D
+    0:21:28  547224.4      8.41  398126.9       0.0 u_memory/read_data_reg[4]/D
+    0:21:28  547224.4      8.41  398127.1       0.0 u_memory/read_data_reg[4]/D
+    0:21:28  547254.1      8.41  398126.9       0.0 u_memory/read_data_reg[4]/D
+    0:21:30  547254.1      8.41  398126.9       0.0 u_spi/spi_miso_reg/D     
+    0:21:30  547278.8      8.41  398126.1       0.0 u_aes/u_dp/round_keys_r_reg[11]/D
+    0:21:30  547291.7      8.39  398122.3       0.0 u_aes/u_dp/round_keys_r_reg[11]/D
+    0:21:31  547307.0      8.37  398108.3       0.0 u_aes/u_dp/round_keys_r_reg[61]/D
+    0:21:31  547314.4      8.37  398107.6       0.0 u_aes/u_dp/round_keys_r_reg[61]/D
+    0:21:31  547325.5      8.36  398106.1       0.0 u_aes/u_dp/round_keys_r_reg[61]/D
+    0:21:31  547325.5      8.36  398105.6       0.0 u_aes/u_dp/round_keys_r_reg[61]/D
+    0:21:37  547330.4      8.35  398104.1       0.0 u_aes/u_dp/round_keys_r_reg[61]/D
+    0:21:37  547357.3      8.34  398098.8       0.0 u_aes/u_dp/round_keys_r_reg[61]/D
+    0:21:37  547372.6      8.32  398093.0       0.0 u_aes/u_dp/round_keys_r_reg[61]/D
+    0:21:38  547398.7      8.31  398092.0       0.0 u_aes/u_dp/round_keys_r_reg[61]/D
+    0:21:38  547404.3      8.31  398090.6       0.0 u_aes/u_dp/round_keys_r_reg[11]/D
+    0:21:38  547406.9      8.30  398087.1       0.0 u_aes/u_dp/round_keys_r_reg[11]/D
+    0:21:38  547413.0      8.30  398086.6       0.0 u_aes/u_dp/round_keys_r_reg[15]/D
+    0:21:44  547413.5      8.30  398086.6       0.0 u_aes/u_dp/round_keys_r_reg[61]/D
+    0:21:45  547415.0      8.29  398081.4       0.0 u_aes/u_dp/round_keys_r_reg[61]/D
+    0:21:45  547422.9      8.28  398075.9       0.0 u_aes/u_dp/round_keys_r_reg[0]/D
+    0:21:45  547426.7      8.28  398074.8       0.0 u_aes/u_dp/round_keys_r_reg[15]/D
+    0:21:46  547434.6      8.27  398071.2       0.0 u_aes/u_dp/round_keys_r_reg[15]/D
+    0:21:46  547453.1      8.27  398061.2       0.0 u_aes/u_dp/round_keys_r_reg[15]/D
+    0:21:46  547448.3      8.27  398060.6       0.0 u_aes/u_dp/round_keys_r_reg[19]/D
+    0:22:04  547429.5      8.27  398060.4       0.0                          
+Loading db file '/Tools/PDK/SAED32/EDK_Digital/references/chiptop/clock_gating/dc/models/saed32rvt_tt1p05v25c.db'
+
+
+Note: Symbol # after min delay cost means estimated hold TNS across all active scenarios 
+
+
+  Optimization Complete
+  ---------------------
+Warning: Design 'minisoc_top' contains 2 high-fanout nets. A fanout number of 1000 will be used for delay calculations involving these nets. (TIM-134)
+     Net 'u_memory/selected_clk': 32800 load(s), 1 driver(s)
+     Net 'u_aes/u_dp/clk': 2592 load(s), 1 driver(s)
+CPU Load: 36%, Ram Free: 41 GB, Swap Free: 15 GB, Work Disk Free: 2687 GB, Tmp Disk Free: 77 GB
+Information: Total number of MV cells in the design.
+----------------------------------------------------------------------------------------------------
+ MV Cells                                           Total Number                                   
+----------------------------------------------------------------------------------------------------
+ Level Shifter:                                     0                                             
+ Enable Level Shifter:                              0                                             
+ Isolation Cell:                                    0                                             
+ Retention Cell:                                    0                                             
+ Retention Clamp Cell:                              0                                             
+ Switch Cell:                                       0                                             
+ Always-On Cell:                                    0                                             
+ Repeater Cell:                                     0                                             
+
+----------------------------------------------------------------------------------------------------
+Unmapped MV Cells 
+----------------------------------------------------------------------------------------------------
+0 Isolation Cells are unmapped 
+0 Retention Clamp Cells are unmapped 
+----------------------------------------------------------------------------------------------------
+1
+# ==========================================
+# Relatorios
+# ==========================================
+redirect syn/reports/check_design.rpt {
+    check_design
+}
+redirect syn/reports/check_timing.rpt {
+    check_timing
+}
+redirect syn/reports/area.rpt {
+    report_area -hierarchy
+}
+redirect syn/reports/timing.rpt {
+    report_timing -delay_type max -max_paths 10
+}
+redirect syn/reports/timing_min.rpt {
+    report_timing -delay_type min -max_paths 10
+}
+redirect syn/reports/power.rpt {
+    report_power -hierarchy
+}
+redirect syn/reports/qor.rpt {
+    report_qor
+}
+redirect syn/reports/clocks.rpt {
+    report_clock
+}
+redirect syn/reports/constraints.rpt {
+    report_constraint -all_violators
+}
+redirect syn/reports/references.rpt {
+    report_reference -hierarchy
+}
+# ==========================================
+# Geracao dos arquivos de saida
+# ==========================================
+change_names -rules verilog -hierarchy
+Warning: The specified replacement character (_) is conflicting with the specified allowed or restricted character.   (UCN-4)
+Warning: In the design minisoc_aes_key_exp, net 'key_i[127]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_key_exp, net 'key_i[126]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_key_exp, net 'key_i[125]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_key_exp, net 'key_i[124]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_key_exp, net 'key_i[123]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_key_exp, net 'key_i[122]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_key_exp, net 'key_i[121]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_key_exp, net 'key_i[120]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_key_exp, net 'key_i[119]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_key_exp, net 'key_i[118]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_key_exp, net 'key_i[117]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_key_exp, net 'key_i[116]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_key_exp, net 'key_i[115]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_key_exp, net 'key_i[114]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_key_exp, net 'key_i[113]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_key_exp, net 'key_i[112]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_key_exp, net 'key_i[111]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_key_exp, net 'key_i[110]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_key_exp, net 'key_i[109]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_key_exp, net 'key_i[108]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_key_exp, net 'key_i[107]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_key_exp, net 'key_i[106]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_key_exp, net 'key_i[105]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_key_exp, net 'key_i[104]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_key_exp, net 'key_i[103]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_key_exp, net 'key_i[102]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_key_exp, net 'key_i[101]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_key_exp, net 'key_i[100]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_key_exp, net 'key_i[99]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_key_exp, net 'key_i[98]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_key_exp, net 'key_i[97]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_key_exp, net 'key_i[96]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_key_exp, net 'key_i[95]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_key_exp, net 'key_i[94]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_key_exp, net 'key_i[93]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_key_exp, net 'key_i[92]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_key_exp, net 'key_i[90]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_key_exp, net 'key_i[89]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_key_exp, net 'key_i[88]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_key_exp, net 'key_i[87]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_key_exp, net 'key_i[86]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_key_exp, net 'key_i[85]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_key_exp, net 'key_i[84]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_key_exp, net 'key_i[83]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_key_exp, net 'key_i[82]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_key_exp, net 'key_i[81]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_key_exp, net 'key_i[80]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_key_exp, net 'key_i[79]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_key_exp, net 'key_i[77]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_key_exp, net 'key_i[76]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_key_exp, net 'key_i[74]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_key_exp, net 'key_i[73]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_key_exp, net 'key_i[72]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_key_exp, net 'key_i[71]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_key_exp, net 'key_i[69]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_key_exp, net 'key_i[68]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_key_exp, net 'key_i[66]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_key_exp, net 'key_i[65]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_key_exp, net 'key_i[64]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_key_exp, net 'key_i[63]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_key_exp, net 'key_i[61]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_key_exp, net 'key_i[60]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_key_exp, net 'key_i[58]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_key_exp, net 'key_i[57]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_key_exp, net 'key_i[56]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_key_exp, net 'key_i[55]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_key_exp, net 'key_i[54]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_key_exp, net 'key_i[53]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_key_exp, net 'key_i[52]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_key_exp, net 'key_i[51]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_key_exp, net 'key_i[50]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_key_exp, net 'key_i[49]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_key_exp, net 'key_i[48]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_key_exp, net 'key_i[47]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_key_exp, net 'key_i[45]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_key_exp, net 'key_i[44]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_key_exp, net 'key_i[43]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_key_exp, net 'key_i[42]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_key_exp, net 'key_i[41]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_key_exp, net 'key_i[40]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_key_exp, net 'key_i[39]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_key_exp, net 'key_i[38]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_key_exp, net 'key_i[37]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_key_exp, net 'key_i[36]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_key_exp, net 'key_i[35]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_key_exp, net 'key_i[34]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_key_exp, net 'key_i[33]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_key_exp, net 'key_i[32]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_key_exp, net 'key_i[27]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_key_exp, net 'key_i[26]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_key_exp, net 'key_i[25]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_key_exp, net 'key_i[24]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_key_exp, net 'key_i[22]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_key_exp, net 'key_i[21]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_key_exp, net 'key_i[20]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_key_exp, net 'key_i[19]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_key_exp, net 'key_i[18]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_key_exp, net 'key_i[17]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_key_exp, net 'key_i[16]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_key_exp, net 'key_i[15]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_key_exp, net 'key_i[14]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_key_exp, net 'key_i[13]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_key_exp, net 'key_i[12]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_key_exp, net 'key_i[11]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_key_exp, net 'key_i[10]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_key_exp, net 'key_i[9]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_key_exp, net 'key_i[8]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_key_exp, net 'key_i[7]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_key_exp, net 'key_i[6]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_key_exp, net 'key_i[5]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_key_exp, net 'key_i[4]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_key_exp, net 'key_i[3]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_key_exp, net 'key_i[2]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_key_exp, net 'key_i[0]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_shift_rows, net 'state_i[127]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_shift_rows, net 'state_i[126]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_shift_rows, net 'state_i[125]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_shift_rows, net 'state_i[124]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_shift_rows, net 'state_i[123]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_shift_rows, net 'state_i[122]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_shift_rows, net 'state_i[121]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_shift_rows, net 'state_i[120]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_shift_rows, net 'state_i[119]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_shift_rows, net 'state_i[118]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_shift_rows, net 'state_i[117]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_shift_rows, net 'state_i[116]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_shift_rows, net 'state_i[115]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_shift_rows, net 'state_i[114]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_shift_rows, net 'state_i[113]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_shift_rows, net 'state_i[112]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_shift_rows, net 'state_i[111]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_shift_rows, net 'state_i[110]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_shift_rows, net 'state_i[109]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_shift_rows, net 'state_i[108]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_shift_rows, net 'state_i[107]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_shift_rows, net 'state_i[106]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_shift_rows, net 'state_i[105]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_shift_rows, net 'state_i[104]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_shift_rows, net 'state_i[103]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_shift_rows, net 'state_i[102]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_shift_rows, net 'state_i[101]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_shift_rows, net 'state_i[100]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_shift_rows, net 'state_i[99]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_shift_rows, net 'state_i[98]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_shift_rows, net 'state_i[97]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_shift_rows, net 'state_i[96]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_shift_rows, net 'state_i[95]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_shift_rows, net 'state_i[94]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_shift_rows, net 'state_i[93]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_shift_rows, net 'state_i[92]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_shift_rows, net 'state_i[91]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_shift_rows, net 'state_i[90]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_shift_rows, net 'state_i[89]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_shift_rows, net 'state_i[88]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_shift_rows, net 'state_i[87]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_shift_rows, net 'state_i[86]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_shift_rows, net 'state_i[85]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_shift_rows, net 'state_i[84]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_shift_rows, net 'state_i[83]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_shift_rows, net 'state_i[82]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_shift_rows, net 'state_i[81]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_shift_rows, net 'state_i[80]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_shift_rows, net 'state_i[79]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_shift_rows, net 'state_i[78]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_shift_rows, net 'state_i[77]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_shift_rows, net 'state_i[76]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_shift_rows, net 'state_i[75]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_shift_rows, net 'state_i[74]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_shift_rows, net 'state_i[73]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_shift_rows, net 'state_i[72]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_shift_rows, net 'state_i[71]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_shift_rows, net 'state_i[70]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_shift_rows, net 'state_i[69]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_shift_rows, net 'state_i[68]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_shift_rows, net 'state_i[67]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_shift_rows, net 'state_i[66]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_shift_rows, net 'state_i[65]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_shift_rows, net 'state_i[64]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_shift_rows, net 'state_i[63]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_shift_rows, net 'state_i[62]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_shift_rows, net 'state_i[61]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_shift_rows, net 'state_i[60]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_shift_rows, net 'state_i[59]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_shift_rows, net 'state_i[58]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_shift_rows, net 'state_i[57]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_shift_rows, net 'state_i[56]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_shift_rows, net 'state_i[55]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_shift_rows, net 'state_i[54]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_shift_rows, net 'state_i[53]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_shift_rows, net 'state_i[52]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_shift_rows, net 'state_i[51]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_shift_rows, net 'state_i[50]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_shift_rows, net 'state_i[49]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_shift_rows, net 'state_i[48]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_shift_rows, net 'state_i[47]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_shift_rows, net 'state_i[46]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_shift_rows, net 'state_i[45]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_shift_rows, net 'state_i[44]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_shift_rows, net 'state_i[43]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_shift_rows, net 'state_i[42]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_shift_rows, net 'state_i[41]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_shift_rows, net 'state_i[40]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_shift_rows, net 'state_i[39]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_shift_rows, net 'state_i[38]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_shift_rows, net 'state_i[37]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_shift_rows, net 'state_i[36]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_shift_rows, net 'state_i[35]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_shift_rows, net 'state_i[34]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_shift_rows, net 'state_i[33]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_shift_rows, net 'state_i[32]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_shift_rows, net 'state_i[31]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_shift_rows, net 'state_i[30]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_shift_rows, net 'state_i[29]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_shift_rows, net 'state_i[28]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_shift_rows, net 'state_i[27]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_shift_rows, net 'state_i[26]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_shift_rows, net 'state_i[25]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_shift_rows, net 'state_i[24]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_shift_rows, net 'state_i[23]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_shift_rows, net 'state_i[22]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_shift_rows, net 'state_i[21]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_shift_rows, net 'state_i[20]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_shift_rows, net 'state_i[19]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_shift_rows, net 'state_i[18]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_shift_rows, net 'state_i[17]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_shift_rows, net 'state_i[16]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_shift_rows, net 'state_i[15]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_shift_rows, net 'state_i[14]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_shift_rows, net 'state_i[13]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_shift_rows, net 'state_i[12]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_shift_rows, net 'state_i[11]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_shift_rows, net 'state_i[10]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_shift_rows, net 'state_i[9]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_shift_rows, net 'state_i[8]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_shift_rows, net 'state_i[7]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_shift_rows, net 'state_i[6]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_shift_rows, net 'state_i[5]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_shift_rows, net 'state_i[4]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_shift_rows, net 'state_i[3]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_shift_rows, net 'state_i[2]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_shift_rows, net 'state_i[1]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_shift_rows, net 'state_i[0]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_inv_shift_rows, net 'state_i[127]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_inv_shift_rows, net 'state_i[126]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_inv_shift_rows, net 'state_i[125]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_inv_shift_rows, net 'state_i[124]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_inv_shift_rows, net 'state_i[123]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_inv_shift_rows, net 'state_i[122]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_inv_shift_rows, net 'state_i[121]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_inv_shift_rows, net 'state_i[120]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_inv_shift_rows, net 'state_i[119]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_inv_shift_rows, net 'state_i[118]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_inv_shift_rows, net 'state_i[117]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_inv_shift_rows, net 'state_i[116]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_inv_shift_rows, net 'state_i[115]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_inv_shift_rows, net 'state_i[114]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_inv_shift_rows, net 'state_i[113]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_inv_shift_rows, net 'state_i[112]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_inv_shift_rows, net 'state_i[111]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_inv_shift_rows, net 'state_i[110]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_inv_shift_rows, net 'state_i[109]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_inv_shift_rows, net 'state_i[108]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_inv_shift_rows, net 'state_i[107]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_inv_shift_rows, net 'state_i[106]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_inv_shift_rows, net 'state_i[105]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_inv_shift_rows, net 'state_i[104]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_inv_shift_rows, net 'state_i[103]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_inv_shift_rows, net 'state_i[102]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_inv_shift_rows, net 'state_i[101]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_inv_shift_rows, net 'state_i[100]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_inv_shift_rows, net 'state_i[99]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_inv_shift_rows, net 'state_i[98]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_inv_shift_rows, net 'state_i[97]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_inv_shift_rows, net 'state_i[96]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_inv_shift_rows, net 'state_i[95]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_inv_shift_rows, net 'state_i[94]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_inv_shift_rows, net 'state_i[93]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_inv_shift_rows, net 'state_i[92]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_inv_shift_rows, net 'state_i[91]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_inv_shift_rows, net 'state_i[90]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_inv_shift_rows, net 'state_i[89]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_inv_shift_rows, net 'state_i[88]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_inv_shift_rows, net 'state_i[87]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_inv_shift_rows, net 'state_i[86]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_inv_shift_rows, net 'state_i[85]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_inv_shift_rows, net 'state_i[84]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_inv_shift_rows, net 'state_i[83]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_inv_shift_rows, net 'state_i[82]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_inv_shift_rows, net 'state_i[81]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_inv_shift_rows, net 'state_i[80]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_inv_shift_rows, net 'state_i[79]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_inv_shift_rows, net 'state_i[78]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_inv_shift_rows, net 'state_i[77]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_inv_shift_rows, net 'state_i[76]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_inv_shift_rows, net 'state_i[75]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_inv_shift_rows, net 'state_i[74]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_inv_shift_rows, net 'state_i[73]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_inv_shift_rows, net 'state_i[72]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_inv_shift_rows, net 'state_i[71]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_inv_shift_rows, net 'state_i[70]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_inv_shift_rows, net 'state_i[69]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_inv_shift_rows, net 'state_i[68]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_inv_shift_rows, net 'state_i[67]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_inv_shift_rows, net 'state_i[66]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_inv_shift_rows, net 'state_i[65]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_inv_shift_rows, net 'state_i[64]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_inv_shift_rows, net 'state_i[63]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_inv_shift_rows, net 'state_i[62]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_inv_shift_rows, net 'state_i[61]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_inv_shift_rows, net 'state_i[60]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_inv_shift_rows, net 'state_i[59]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_inv_shift_rows, net 'state_i[58]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_inv_shift_rows, net 'state_i[57]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_inv_shift_rows, net 'state_i[56]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_inv_shift_rows, net 'state_i[55]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_inv_shift_rows, net 'state_i[54]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_inv_shift_rows, net 'state_i[53]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_inv_shift_rows, net 'state_i[52]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_inv_shift_rows, net 'state_i[51]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_inv_shift_rows, net 'state_i[50]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_inv_shift_rows, net 'state_i[49]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_inv_shift_rows, net 'state_i[48]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_inv_shift_rows, net 'state_i[47]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_inv_shift_rows, net 'state_i[46]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_inv_shift_rows, net 'state_i[45]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_inv_shift_rows, net 'state_i[44]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_inv_shift_rows, net 'state_i[43]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_inv_shift_rows, net 'state_i[42]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_inv_shift_rows, net 'state_i[41]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_inv_shift_rows, net 'state_i[40]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_inv_shift_rows, net 'state_i[39]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_inv_shift_rows, net 'state_i[38]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_inv_shift_rows, net 'state_i[37]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_inv_shift_rows, net 'state_i[36]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_inv_shift_rows, net 'state_i[35]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_inv_shift_rows, net 'state_i[34]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_inv_shift_rows, net 'state_i[33]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_inv_shift_rows, net 'state_i[32]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_inv_shift_rows, net 'state_i[31]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_inv_shift_rows, net 'state_i[30]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_inv_shift_rows, net 'state_i[29]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_inv_shift_rows, net 'state_i[28]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_inv_shift_rows, net 'state_i[27]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_inv_shift_rows, net 'state_i[26]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_inv_shift_rows, net 'state_i[25]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_inv_shift_rows, net 'state_i[24]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_inv_shift_rows, net 'state_i[23]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_inv_shift_rows, net 'state_i[22]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_inv_shift_rows, net 'state_i[21]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_inv_shift_rows, net 'state_i[20]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_inv_shift_rows, net 'state_i[19]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_inv_shift_rows, net 'state_i[18]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_inv_shift_rows, net 'state_i[17]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_inv_shift_rows, net 'state_i[16]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_inv_shift_rows, net 'state_i[15]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_inv_shift_rows, net 'state_i[14]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_inv_shift_rows, net 'state_i[13]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_inv_shift_rows, net 'state_i[12]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_inv_shift_rows, net 'state_i[11]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_inv_shift_rows, net 'state_i[10]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_inv_shift_rows, net 'state_i[9]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_inv_shift_rows, net 'state_i[8]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_inv_shift_rows, net 'state_i[7]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_inv_shift_rows, net 'state_i[6]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_inv_shift_rows, net 'state_i[5]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_inv_shift_rows, net 'state_i[4]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_inv_shift_rows, net 'state_i[3]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_inv_shift_rows, net 'state_i[2]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_inv_shift_rows, net 'state_i[1]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_inv_shift_rows, net 'state_i[0]' is connecting multiple ports. (UCN-1)
+1
+write -format verilog -hierarchy \
+    -output syn/outputs/minisoc_top_netlist.v
+Writing verilog file '/home/joelson.souza/aes_rtl_semana01/syn/outputs/minisoc_top_netlist.v'.
+Warning: Verilog 'assign' or 'tran' statements are written out. (VO-4)
+1
+write -format ddc -hierarchy \
+    -output syn/outputs/minisoc_top.ddc
+Writing ddc file 'syn/outputs/minisoc_top.ddc'.
+1
+write_sdc syn/outputs/minisoc_top.sdc
+1
+puts "FIM DO SCRIPT DE SINTESE W08"
+FIM DO SCRIPT DE SINTESE W08
+exit
+
+Memory usage for this session 2318 Mbytes.
+Memory usage for this session including child processes 2318 Mbytes.
+CPU usage for this session 1363 seconds ( 0.38 hours ).
+Elapsed time for this session 1373 seconds ( 0.38 hours ).
+
+Thank you...
